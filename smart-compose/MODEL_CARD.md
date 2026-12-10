@@ -82,3 +82,15 @@ Changes over v1 (see `reports/EVALUATION.md` for numbers):
   no torch here).
 Limits are unchanged and larger than v1's (2x the n-grams, still 0.6 MB); modern-style mail remains poorly covered
 (0.17 chars saved per position on the 250 synthetic modern e-mails).
+
+## Phase 3: synthetic modern e-mails (v3 `compose-20261210-0a43459`)
+
+**Data.** 1,000 synthetic modern e-mails (`data/synthetic/*.jsonl`, 8 slices x 125, fictional people, no real data), split 80/10/10 by e-mail, stratified by slice, seed 42 (800 / 96 / 104). Only the train split is used for counts.
+
+**Synthetic rule.** A word or n-gram from synthetic text is admitted if it occurs in at least 3 distinct synthetic train e-mails from at least 2 slices (the loader refuses artifacts whose metadata declares less). Names, digits, e-mail addresses, URLs, profanity, capitalised mid-sentence words and header/signature words are filtered exactly as before, so amounts and invoice numbers never become suggestions.
+
+**Combining the two count tables.** The real-corpus table keeps the Phase 1/2 rules (df >= 25, or df >= 10 for top-3,000-word n-grams). An n-gram is stored if either rule admits it. Its count is `real_count + w * synthetic_count` (w only changes how strongly synthetic phrasing steers probabilities, not what is admitted), df is the sum, and context totals come from the same combined lower-order table. `rel` marks the origin: 0 strict real, 1 relaxed real, 2 admitted by the synthetic rule only. Vocabulary is the union of both vocabularies.
+
+**Experiments (4 builds; validation = old validation + synthetic validation, tuned jointly, >= 60% precision overall and per position type).** Weight w = 1, 10, 20 (equivalent to a 1x to 20x larger synthetic corpus) all gave modern-set chars/position of 0.175 to 0.186 and precision 0.46, versus 0.173 / 0.44 for v2. Synthetic-validation chars/position: v2 0.27, w=1 0.33, w=10 0.38, w=20 0.38. w = 10 was chosen. Scoring stays interpolated (v2).
+
+**Result (test, run once).** See `reports/EVALUATION.md`. v3 helps on synthetic text and matches v2 on the old test, but does NOT beat v1 on the modern set (0.175 vs 0.223 chars/position; precision 45.7% vs 49.0%), so `models/LATEST` stays at v1. The synthetic phrases cover openings and sign-offs of the writers' own style, but the 250-email modern set uses different wording, and 800 training e-mails (about 70k words) are too few n-gram contexts to move it. Likely next steps are more synthetic data (up to 3,000 e-mails) with more variety, not weighting.

@@ -240,3 +240,36 @@ written by eight writer agents and added to training. No real people's data is i
   Report test (old and synthetic) once, and the 250-email modern set (`spam-filter/eval/modern/ham.jsonl`), which is
   the main outcome measure because no writer has seen it.
 - Speed limits stay: p99 ≤ 30 ms, artifact ≤ 50 MB.
+
+---
+
+## 8. Phase 3b: rewrite the synthetic emails with real-world phrasing (owner decision, 2026-12-10)
+
+The first batch (now in `data/synthetic_varied/`, kept but not used for training) avoided repetition, so it
+lacked the stock phrases autocomplete learns from: "I hope you're doing well" appeared in 0 of 1,000 emails,
+"Looking forward to" in 7. Real email is formulaic, and that is what users want completed. The new batch goes in
+`data/synthetic/` with the same format, slices, ids, file names and mixes as §7, which still apply **except** these
+writing rules, which replace the §7 "Writing rules":
+
+- **Write the way people actually write**, including the stock phrases they reuse every day. Most medium and long
+  emails should contain at least two common formulas, chosen naturally for the situation, for example:
+  - openings: "I hope you're doing well", "Hope you're well", "I hope this email finds you well", "Thanks for
+    getting back to me", "Thank you for your email", "Following up on", "Just checking in on", "As discussed",
+    "I wanted to", "I'm writing to", "Hope you had a great weekend";
+  - middles: "Please find attached", "Please let me know if you have any questions", "Let me know if you need
+    anything else", "Could you please", "Would you be able to", "I would appreciate it if", "Just a quick
+    reminder", "Sorry for the delay", "I'll get back to you", "at your earliest convenience", "Does that work for
+    you?", "Let me know what works for you";
+  - closings: "Looking forward to hearing from you", "Looking forward to it", "Thanks in advance", "Thanks again",
+    "Have a great day", "Have a good weekend", "Talk soon", "Let me know your thoughts";
+  - Indian English (in `indian` emails): "Kindly", "PFA", "Please do the needful", "Kindly revert", "at the
+    earliest", "Thanks and regards", "Request you to", "Hope you are doing well".
+- Use the formulas with their usual wording and their usual natural variations ("let me know if you have any
+  questions / concerns / need anything"). Don't force all of them into one email, and don't let one email be only
+  formulas: each email still has a concrete situation with its own details.
+- Repeating these common phrases across emails is expected and good. What must not repeat is the situation-specific
+  content: never copy a whole email, a whole paragraph, or a sentence that carries specific details.
+- Openings and sign-offs: use the common ones most of the time ("Hi", "Hello", "Dear", "Hey"; "Thanks", "Best",
+  "Best regards", "Regards", "Thanks and regards", "Cheers"), in proportions close to real mail.
+- Unchanged from §7: fictional people only, no real addresses/phones/emails, no spam or marketing blasts, do not
+  read `spam-filter/eval/modern/` or other slices' files, validate every file.

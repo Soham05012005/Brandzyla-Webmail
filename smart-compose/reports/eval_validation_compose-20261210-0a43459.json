@@ -1,0 +1,254 @@
+{
+  "model_version": "compose-20261210-0a43459",
+  "split": "validation",
+  "positions": 11023,
+  "sources": [
+    "CEAS_08.csv",
+    "Enron.csv",
+    "Ling.csv",
+    "SpamAssasin.csv"
+  ],
+  "tuning": {
+    "min_precision": 0.6,
+    "next": {
+      "selected": {
+        "first": 0.3,
+        "cont": 0.4,
+        "cum": 0.0,
+        "chars_saved": 2266,
+        "shown_by_type": {
+          "boundary": 272,
+          "midword": 0,
+          "endword": 0
+        },
+        "precision_by_type": {
+          "boundary": 0.603,
+          "midword": null,
+          "endword": null
+        }
+      }
+    },
+    "complete": {
+      "selected": {
+        "first": 0.05,
+        "cont": 0.3,
+        "cum": 0.0,
+        "chars_saved": 3793,
+        "shown_by_type": {
+          "boundary": 0,
+          "midword": 1928,
+          "endword": 26
+        },
+        "precision_by_type": {
+          "boundary": null,
+          "midword": 0.615,
+          "endword": 0.0
+        }
+      }
+    },
+    "complete_long": {
+      "selected": {
+        "first": 0.05,
+        "cont": 0.3,
+        "cum": 0.2,
+        "chars_saved": 558,
+        "shown_by_type": {
+          "boundary": 0,
+          "midword": 281,
+          "endword": 12
+        },
+        "precision_by_type": {
+          "boundary": null,
+          "midword": 0.765,
+          "endword": 0.0
+        }
+      }
+    },
+    "extend": {
+      "selected": null
+    },
+    "exact": {
+      "selected": {
+        "first": 0.5,
+        "cont": 0.3,
+        "cum": 0.2,
+        "chars_saved": 1890,
+        "shown_by_type": {
+          "boundary": 0,
+          "midword": 5,
+          "endword": 178
+        },
+        "precision_by_type": {
+          "boundary": null,
+          "midword": 0.0,
+          "endword": 0.798
+        }
+      }
+    }
+  },
+  "thresholds": {
+    "next": {
+      "first": 0.3,
+      "cont": 0.4,
+      "cum": 0.0
+    },
+    "complete": {
+      "first": 0.05,
+      "cont": 0.3,
+      "cum": 0.0
+    },
+    "complete_long": {
+      "first": 0.05,
+      "cont": 0.3,
+      "cum": 0.2
+    },
+    "extend": {
+      "first": 1.01,
+      "cont": 1.0,
+      "cum": 0.0
+    },
+    "exact": {
+      "first": 0.5,
+      "cont": 0.3,
+      "cum": 0.2
+    }
+  },
+  "metrics": {
+    "overall": {
+      "positions": 11023,
+      "shown": 2550,
+      "trigger_rate": 0.2313,
+      "precision": 0.6298,
+      "first_word_accuracy": 0.6773,
+      "avg_chars_saved_per_shown": 3.24,
+      "avg_chars_saved_per_position": 0.751
+    },
+    "boundary": {
+      "positions": 3676,
+      "shown": 263,
+      "trigger_rate": 0.0715,
+      "precision": 0.6046,
+      "first_word_accuracy": 0.6578,
+      "avg_chars_saved_per_shown": 8.49,
+      "avg_chars_saved_per_position": 0.608
+    },
+    "midword": {
+      "positions": 3671,
+      "shown": 2077,
+      "trigger_rate": 0.5658,
+      "precision": 0.6307,
+      "first_word_accuracy": 0.6649,
+      "avg_chars_saved_per_shown": 2.01,
+      "avg_chars_saved_per_position": 1.136
+    },
+    "endword": {
+      "positions": 3676,
+      "shown": 210,
+      "trigger_rate": 0.0571,
+      "precision": 0.6524,
+      "first_word_accuracy": 0.8238,
+      "avg_chars_saved_per_shown": 8.9,
+      "avg_chars_saved_per_position": 0.508
+    }
+  },
+  "leakage_check": {
+    "suggestions_checked": 2702,
+    "violations_before_final_filter": 0,
+    "violations_independent_check": 0,
+    "violating_examples": []
+  },
+  "synthetic": {
+    "positions": 606,
+    "metrics": {
+      "overall": {
+        "positions": 606,
+        "shown": 152,
+        "trigger_rate": 0.2508,
+        "precision": 0.6579,
+        "first_word_accuracy": 0.7171,
+        "avg_chars_saved_per_shown": 1.54,
+        "avg_chars_saved_per_position": 0.386
+      },
+      "boundary": {
+        "positions": 202,
+        "shown": 9,
+        "trigger_rate": 0.0446,
+        "precision": 0.5556,
+        "first_word_accuracy": 0.5556,
+        "avg_chars_saved_per_shown": 3.56,
+        "avg_chars_saved_per_position": 0.158
+      },
+      "midword": {
+        "positions": 202,
+        "shown": 137,
+        "trigger_rate": 0.6782,
+        "precision": 0.6569,
+        "first_word_accuracy": 0.7226,
+        "avg_chars_saved_per_shown": 1.32,
+        "avg_chars_saved_per_position": 0.896
+      },
+      "endword": {
+        "positions": 202,
+        "shown": 6,
+        "trigger_rate": 0.0297,
+        "precision": 0.8333,
+        "first_word_accuracy": 0.8333,
+        "avg_chars_saved_per_shown": 3.5,
+        "avg_chars_saved_per_position": 0.104
+      }
+    }
+  },
+  "latency_ms": {
+    "n": 3000,
+    "p50": 0.312,
+    "p99": 0.778,
+    "max": 1.282
+  },
+  "modern": {
+    "positions": 1020,
+    "metrics": {
+      "overall": {
+        "positions": 1020,
+        "shown": 188,
+        "trigger_rate": 0.1843,
+        "precision": 0.4574,
+        "first_word_accuracy": 0.5,
+        "avg_chars_saved_per_shown": 0.95,
+        "avg_chars_saved_per_position": 0.175
+      },
+      "boundary": {
+        "positions": 340,
+        "shown": 6,
+        "trigger_rate": 0.0176,
+        "precision": 0.1667,
+        "first_word_accuracy": 0.1667,
+        "avg_chars_saved_per_shown": 1.33,
+        "avg_chars_saved_per_position": 0.024
+      },
+      "midword": {
+        "positions": 340,
+        "shown": 165,
+        "trigger_rate": 0.4853,
+        "precision": 0.497,
+        "first_word_accuracy": 0.5273,
+        "avg_chars_saved_per_shown": 0.95,
+        "avg_chars_saved_per_position": 0.459
+      },
+      "endword": {
+        "positions": 340,
+        "shown": 17,
+        "trigger_rate": 0.05,
+        "precision": 0.1765,
+        "first_word_accuracy": 0.3529,
+        "avg_chars_saved_per_shown": 0.82,
+        "avg_chars_saved_per_position": 0.041
+      }
+    },
+    "leakage_check": {
+      "suggestions_checked": 188,
+      "violations_before_final_filter": 0,
+      "violations_independent_check": 0,
+      "violating_examples": []
+    }
+  }
+}

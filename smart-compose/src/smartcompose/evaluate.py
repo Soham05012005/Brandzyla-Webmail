@@ -294,6 +294,8 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--version", default=None, help="model version folder (default: LATEST)")
     ap.add_argument("--set", nargs="*", default=[], help="override model attributes, e.g. beta=2 (experiments)")
+    ap.add_argument("--synthetic", action="store_true", help="also use the synthetic split (tuning: combined)")
+    ap.add_argument("--no-modern", action="store_true", help="skip the modern set (experiments)")
     ap.add_argument("--no-write", action="store_true", help="do not touch metadata.json / reports")
     args = ap.parse_args(argv)
 
@@ -306,12 +308,19 @@ def main(argv=None) -> int:
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     cases = build_cases(Path(args.data_dir) / f"spam_{args.split}.csv", args.docs, args.lines_per_doc, args.seed)
     print(f"{len(cases)} positions from {args.split}", flush=True)
+    scases: list = []
+    if args.synthetic:
+        from . import synthetic as syn
+        rows = syn.split(syn.load_all())[args.split]
+        scases = cases_from_texts([syn.as_text(r) for r in rows], 10_000, 6, args.seed)
+        print(f"{len(scases)} synthetic positions from {args.split}", flush=True)
     traces = [model.trace(c.prefix, 6) for c in cases]
+    straces = [model.trace(c.prefix, 6) for c in scases]
 
     report: dict = {"model_version": model.model_version, "split": args.split, "positions": len(cases),
                     "sources": list(SOURCES)}
     if args.tune:
-        chosen, rep = tune(cases, traces)
+        chosen, rep = tune(cases + scases, traces + straces)
         meta["thresholds"] = chosen
         model.thresholds = {k: (v["first"], v["cont"], v["cum"]) for k, v in chosen.items()}
         report["tuning"] = {"min_precision": 0.60, **rep}
@@ -319,7 +328,10 @@ def main(argv=None) -> int:
     th = dict(model.thresholds)
     report["thresholds"] = {k: {"first": v[0], "cont": v[1], "cum": v[2] if len(v) > 2 else 0.0} for k, v in th.items()}
     report["metrics"] = metrics(cases, traces, th)
-    report["leakage_check"] = leakage_check(model, cases, th)
+    report["leakage_check"] = leakage_check(model, cases + scases, th)
+    if scases:
+        report["synthetic"] = {"positions": len(scases), "metrics": metrics(scases, straces, th)}
+        print("synthetic:", json.dumps(report["synthetic"]["metrics"]["overall"]))
     # latency: one request at a time, single thread
     lat = []
     for c in cases[:3000]:
@@ -330,7 +342,7 @@ def main(argv=None) -> int:
     report["latency_ms"] = {"n": len(lat), "p50": round(statistics.median(lat), 3),
                             "p99": round(lat[int(len(lat) * 0.99) - 1], 3), "max": round(lat[-1], 3)}
     mod_path = root.parent / "spam-filter" / "eval" / "modern" / "ham.jsonl"
-    if mod_path.is_file():  # reported, never trained on
+    if mod_path.is_file() and not args.no_modern:  # reported, never trained on
         mcases = cases_from_texts(modern_texts(mod_path), 10_000, 3, args.seed)
         mtr = [model.trace(c.prefix, 6) for c in mcases]
         report["modern"] = {"positions": len(mcases), "metrics": metrics(mcases, mtr, th),
@@ -342,6 +354,10 @@ def main(argv=None) -> int:
         return 0
     meta.setdefault("metrics", {})[args.split] = {**report["metrics"]["overall"], "by_kind": {
         k: report["metrics"][k] for k in KINDS}}
+    if scases:
+        meta["metrics"][args.split + "_synthetic"] = report["synthetic"]["metrics"]["overall"]
+    if "modern" in report:
+        meta["metrics"]["modern_" + args.split] = report["modern"]["metrics"]["overall"]
     meta["metrics"]["latency_ms"] = report["latency_ms"]
     meta["metrics"]["leakage_check"] = report["leakage_check"]
     meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")

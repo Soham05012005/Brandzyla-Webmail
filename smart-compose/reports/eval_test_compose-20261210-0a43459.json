@@ -1,0 +1,176 @@
+{
+  "model_version": "compose-20261210-0a43459",
+  "split": "test",
+  "positions": 11105,
+  "sources": [
+    "CEAS_08.csv",
+    "Enron.csv",
+    "Ling.csv",
+    "SpamAssasin.csv"
+  ],
+  "thresholds": {
+    "next": {
+      "first": 0.3,
+      "cont": 0.4,
+      "cum": 0.0
+    },
+    "complete": {
+      "first": 0.05,
+      "cont": 0.3,
+      "cum": 0.0
+    },
+    "complete_long": {
+      "first": 0.05,
+      "cont": 0.3,
+      "cum": 0.2
+    },
+    "extend": {
+      "first": 1.01,
+      "cont": 1.0,
+      "cum": 0.0
+    },
+    "exact": {
+      "first": 0.5,
+      "cont": 0.3,
+      "cum": 0.2
+    }
+  },
+  "metrics": {
+    "overall": {
+      "positions": 11105,
+      "shown": 2565,
+      "trigger_rate": 0.231,
+      "precision": 0.6288,
+      "first_word_accuracy": 0.6893,
+      "avg_chars_saved_per_shown": 3.49,
+      "avg_chars_saved_per_position": 0.806
+    },
+    "boundary": {
+      "positions": 3702,
+      "shown": 239,
+      "trigger_rate": 0.0646,
+      "precision": 0.6444,
+      "first_word_accuracy": 0.7071,
+      "avg_chars_saved_per_shown": 10.06,
+      "avg_chars_saved_per_position": 0.65
+    },
+    "midword": {
+      "positions": 3701,
+      "shown": 2099,
+      "trigger_rate": 0.5671,
+      "precision": 0.6265,
+      "first_word_accuracy": 0.6727,
+      "avg_chars_saved_per_shown": 1.96,
+      "avg_chars_saved_per_position": 1.111
+    },
+    "endword": {
+      "positions": 3702,
+      "shown": 227,
+      "trigger_rate": 0.0613,
+      "precision": 0.6344,
+      "first_word_accuracy": 0.8238,
+      "avg_chars_saved_per_shown": 10.72,
+      "avg_chars_saved_per_position": 0.657
+    }
+  },
+  "leakage_check": {
+    "suggestions_checked": 2725,
+    "violations_before_final_filter": 0,
+    "violations_independent_check": 0,
+    "violating_examples": []
+  },
+  "synthetic": {
+    "positions": 636,
+    "metrics": {
+      "overall": {
+        "positions": 636,
+        "shown": 160,
+        "trigger_rate": 0.2516,
+        "precision": 0.5875,
+        "first_word_accuracy": 0.6125,
+        "avg_chars_saved_per_shown": 1.29,
+        "avg_chars_saved_per_position": 0.325
+      },
+      "boundary": {
+        "positions": 212,
+        "shown": 10,
+        "trigger_rate": 0.0472,
+        "precision": 0.4,
+        "first_word_accuracy": 0.4,
+        "avg_chars_saved_per_shown": 2.1,
+        "avg_chars_saved_per_position": 0.099
+      },
+      "midword": {
+        "positions": 212,
+        "shown": 146,
+        "trigger_rate": 0.6887,
+        "precision": 0.6027,
+        "first_word_accuracy": 0.6233,
+        "avg_chars_saved_per_shown": 1.21,
+        "avg_chars_saved_per_position": 0.835
+      },
+      "endword": {
+        "positions": 212,
+        "shown": 4,
+        "trigger_rate": 0.0189,
+        "precision": 0.5,
+        "first_word_accuracy": 0.75,
+        "avg_chars_saved_per_shown": 2.25,
+        "avg_chars_saved_per_position": 0.042
+      }
+    }
+  },
+  "latency_ms": {
+    "n": 3000,
+    "p50": 0.325,
+    "p99": 0.8,
+    "max": 1.455
+  },
+  "modern": {
+    "positions": 1020,
+    "metrics": {
+      "overall": {
+        "positions": 1020,
+        "shown": 188,
+        "trigger_rate": 0.1843,
+        "precision": 0.4574,
+        "first_word_accuracy": 0.5,
+        "avg_chars_saved_per_shown": 0.95,
+        "avg_chars_saved_per_position": 0.175
+      },
+      "boundary": {
+        "positions": 340,
+        "shown": 6,
+        "trigger_rate": 0.0176,
+        "precision": 0.1667,
+        "first_word_accuracy": 0.1667,
+        "avg_chars_saved_per_shown": 1.33,
+        "avg_chars_saved_per_position": 0.024
+      },
+      "midword": {
+        "positions": 340,
+        "shown": 165,
+        "trigger_rate": 0.4853,
+        "precision": 0.497,
+        "first_word_accuracy": 0.5273,
+        "avg_chars_saved_per_shown": 0.95,
+        "avg_chars_saved_per_position": 0.459
+      },
+      "endword": {
+        "positions": 340,
+        "shown": 17,
+        "trigger_rate": 0.05,
+        "precision": 0.1765,
+        "first_word_accuracy": 0.3529,
+        "avg_chars_saved_per_shown": 0.82,
+        "avg_chars_saved_per_position": 0.041
+      }
+    },
+    "leakage_check": {
+      "suggestions_checked": 188,
+      "violations_before_final_filter": 0,
+      "violations_independent_check": 0,
+      "violating_examples": []
+    }
+  }
+}

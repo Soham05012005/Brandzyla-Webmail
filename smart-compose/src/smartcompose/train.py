@@ -305,9 +305,173 @@ def build_tables(flat, doc_off, min_docs: int, log, relaxed: tuple[int, int] | N
     return arrays
 
 
+# ------------------------------------------------------------------------------ synthetic data (phase 3)
+SYN_MIN_DOCS = 3      # distinct synthetic e-mails ...
+SYN_MIN_SLICES = 2    # ... from at least this many slices
+SYN_FLOOR = 3         # the loader refuses synthetic entries below this
+
+
+def syn_docs_from_rows(rows):
+    """Cleaned (slice, lines, names) triples for synthetic e-mails."""
+    from .synthetic import as_text
+    docs = []
+    for r in rows:
+        names: set = set()
+        lines = tp.clean_lines(as_text(r), collect_names=names)
+        if lines:
+            docs.append((r["slice"], lines, names))
+    return docs
+
+
+def syn_vocab(docs):
+    """Words admitted by the synthetic rule: >= 3 e-mails from >= 2 slices, not names / blocklist / header names.
+    Synthetic text is cased, so mid-sentence capitalised words are dropped at a stricter bar than for real mail."""
+    df: Counter = Counter()
+    sl: dict[str, set] = defaultdict(set)
+    hdr: Counter = Counter()
+    cap_mid: Counter = Counter()
+    low_mid: Counter = Counter()
+    for src, lines, names in docs:
+        words: set[str] = set()
+        for ln in lines:
+            prev_start = True
+            for t in tp.tokenize_line(ln):
+                if t.kind == "w":
+                    words.add(t.text)
+                    if not prev_start:
+                        (cap_mid if t.cap else low_mid)[t.text] += 1
+                    prev_start = False
+                elif t.kind == "p" and t.text in tp.SENT_END:
+                    prev_start = True
+                else:
+                    prev_start = False
+        df.update(words)
+        for w in words:
+            sl[w].add(src)
+        hdr.update(names)
+    blocked, names_list = tp.blocklist(), tp.name_list()
+    keep = {}
+    for w, d in df.items():
+        if d < SYN_MIN_DOCS or len(sl[w]) < SYN_MIN_SLICES or w in blocked or w in names_list:
+            continue
+        if len(w) == 1 and w not in ("a", "i"):
+            continue
+        cm, lm = cap_mid[w], low_mid[w]
+        if w not in tp.COMMON_CAPS and cm >= 2 and cm / (cm + lm) >= 0.6:
+            continue
+        if hdr[w] >= 3 and hdr[w] / d >= 0.15:
+            continue
+        keep[w] = d
+    return keep
+
+
+def merge_vocab(real_vocab, real_df, syn_words):
+    """Specials + union of both vocabularies ordered by combined document frequency."""
+    words = {w for w in real_vocab[tp.N_SPECIAL:]} | set(syn_words)
+    order = sorted(words, key=lambda w: (-(real_df.get(w, 0) + syn_words.get(w, 0)), w))
+    return list(tp.SPECIALS) + order
+
+
+def _count_syn(syn_docs, word2id, n):
+    """All n-grams of the synthetic train docs: (hashes, total, docs, slices) sorted by hash."""
+    by_slice: dict[str, list] = defaultdict(list)
+    for d in syn_docs:
+        by_slice[d[0]].append(d)
+    hs, ts, ds = [], [], []
+    for sl in sorted(by_slice):
+        flat, off = encode_docs(by_slice[sl], word2id)
+        h, t, d = count_ngrams(flat, off, n, 1, 1)
+        hs.append(h); ts.append(t); ds.append(d)
+    h = np.concatenate(hs); t = np.concatenate(ts); d = np.concatenate(ds)
+    if not len(h):
+        z = np.zeros(0, np.int64)
+        return h.astype(np.uint64), z, z, z
+    o = np.argsort(h, kind="stable")
+    h, t, d = h[o], t[o], d[o]
+    first = np.concatenate([[True], h[1:] != h[:-1]])
+    st = np.nonzero(first)[0]
+    return h[st], np.add.reduceat(t, st), np.add.reduceat(d, st), np.diff(np.concatenate([st, [len(h)]]))
+
+
+def build_tables_combined(flat, doc_off, syn_docs, word2id, min_docs: int, log, relaxed, weight: float):
+    """Real-corpus n-grams (strict / relaxed rule) united with synthetic n-grams (>= 3 e-mails, >= 2 slices).
+
+    Table combination: an n-gram is stored if either rule admits it. Its count is real_count + weight *
+    synthetic_count (the weight only changes how strongly the synthetic phrasing steers probabilities, never what is
+    admitted); df = real df + synthetic df; ``rel`` is 0 (strict real rule), 1 (relaxed real rule) or 2 (admitted by the
+    synthetic rule only). Context totals come from the same combined (n-1)-gram table."""
+    count_min = relaxed[0] if relaxed else min_docs
+    if count_min < MIN_DOCS_FLOOR:
+        raise ValueError(f"min_docs must be >= {MIN_DOCS_FLOOR}")
+    top_id = tp.N_SPECIAL + (relaxed[1] if relaxed else 0)
+    PARTS = {1: 1, 2: 1, 3: 2, 4: 4, 5: 6}
+    syn_flat, syn_off = encode_docs(syn_docs, word2id)
+    tables = {}
+    old = np.seterr(over="ignore")
+    for n in range(1, MAX_ORDER + 1):
+        t0 = time.time()
+        h, t, d = count_ngrams(flat, doc_off, n, count_min, PARTS[n])
+        rows = recover_ngrams(flat, doc_off, n, h)
+        keep = (d >= min_docs) | ((d >= count_min) & (rows < top_id).all(axis=1)) if relaxed else d >= min_docs
+        h, t, d, rows = h[keep], t[keep], d[keep], rows[keep]
+        rel_real = (d < min_docs).astype(np.uint8)
+        sh, st, sd, ssl = _count_syn(syn_docs, word2id, n)
+        adm = (sd >= SYN_MIN_DOCS) & (ssl >= SYN_MIN_SLICES)
+        extra = adm & ~np.isin(sh, h)
+        eh = sh[extra]
+        erows = recover_ngrams(syn_flat, syn_off, n, eh) if len(eh) else np.zeros((0, n), np.int32)
+        allh = np.concatenate([h, eh])
+        o = np.argsort(allh)
+        allh = allh[o]
+        allrows = np.concatenate([rows, erows])[o]
+        rt = np.concatenate([t, np.zeros(len(eh), np.int64)])[o]
+        rd = np.concatenate([d, np.zeros(len(eh), np.int64)])[o]
+        rrel = np.concatenate([rel_real, np.full(len(eh), 2, np.uint8)])[o]
+        if len(sh):
+            idx = np.searchsorted(sh, allh)
+            idx[idx >= len(sh)] = 0
+            hit = sh[idx] == allh
+        else:
+            idx = np.zeros(len(allh), np.int64)
+            hit = np.zeros(len(allh), bool)
+            sh, st, sd = np.zeros(1, np.uint64), np.zeros(1, np.int64), np.zeros(1, np.int64)
+        s_t = np.where(hit, st[idx], 0)
+        s_d = np.where(hit, sd[idx], 0)
+        cnt = rt + np.rint(weight * s_t).astype(np.int64)
+        tables[n] = (allh, cnt, rd + s_d, allrows, rrel)
+        log(f"order {n}: {len(allh):,} n-grams ({int((rrel == 1).sum()):,} relaxed-real, {int((rrel == 2).sum()):,} synthetic-only) ({time.time() - t0:.0f}s)")
+    total_unigram_windows = int((flat != 0).sum()) + int(round(weight * int((syn_flat != 0).sum())))
+    arrays: dict[str, np.ndarray] = {}
+    for n in range(1, MAX_ORDER + 1):
+        h, t, d, rows, rel = tables[n]
+        k = n - 1
+        if k:
+            mult = np.array(MULTS[:k], dtype=np.uint64)
+            ckey = ((rows[:, :k].astype(np.uint64) + np.uint64(1)) * mult).sum(axis=1, dtype=np.uint64)
+            ph, pt = tables[n - 1][0], tables[n - 1][1]
+            pos = np.searchsorted(ph, ckey)
+            assert (ph[pos] == ckey).all(), "context missing from the (n-1)-gram table"
+            ctot = pt[pos]
+        else:
+            ckey = np.zeros(len(rows), dtype=np.uint64)
+            ctot = np.full(len(rows), total_unigram_windows, dtype=np.int64)
+        order = np.lexsort((-t, ckey))
+        ckey, nxt, t, d, ctot, rel = ckey[order], rows[:, -1][order], t[order], d[order], ctot[order], rel[order]
+        starts = np.nonzero(np.concatenate([[True], ckey[1:] != ckey[:-1]]))[0]
+        arrays[f"keys{k}"] = ckey[starts]
+        arrays[f"off{k}"] = np.concatenate([starts, [len(ckey)]]).astype(np.int32)
+        arrays[f"nxt{k}"] = nxt.astype(np.int32)
+        arrays[f"cnt{k}"] = np.minimum(t, 2**31 - 1).astype(np.int32)
+        arrays[f"df{k}"] = d.astype(np.int32)
+        arrays[f"rel{k}"] = rel
+        arrays[f"tot{k}"] = np.minimum(ctot[starts], 2**31 - 1).astype(np.int32)
+    np.seterr(**old)
+    return arrays
+
+
 def save_artifact(out_root: Path, vocab, arrays, *, min_docs: int, thresholds: dict, training: dict,
                   version: str | None = None, relaxed: tuple[int, int] | None = None,
-                  params: dict | None = None) -> Path:
+                  params: dict | None = None, synthetic: dict | None = None) -> Path:
     """Write ``models/<version>/{vocab.json,ngrams.npz,metadata.json}`` and point ``LATEST`` at it."""
     if min_docs < MIN_DOCS_FLOOR:
         raise ValueError(f"min_docs must be >= {MIN_DOCS_FLOOR}")
@@ -329,6 +493,7 @@ def save_artifact(out_root: Path, vocab, arrays, *, min_docs: int, thresholds: d
         "thresholds": thresholds,
         "params": params or {"delta": 2.0, "min_ctx": 20, "min_ctx_partial": 25},
         "relaxed": ({"min_docs": relaxed[0], "top_words": relaxed[1]} if relaxed else None),
+        "synthetic": synthetic,
         "training": {**training, "ngrams_kept": {str(n + 1): int(len(arrays[f"nxt{n}"])) for n in range(MAX_ORDER)}},
         "sha256": {name: sha256_file(out_dir / name) for name in ("vocab.json", "ngrams.npz")},
         "metrics": {},
@@ -352,6 +517,8 @@ def main(argv=None) -> int:
     ap.add_argument("--relaxed-min-docs", type=int, default=0, help="common-word n-gram floor (>= 10); 0 = off")
     ap.add_argument("--relaxed-top-words", type=int, default=3000)
     ap.add_argument("--single-source-df", type=int, default=0, help="allow single-source words seen in this many e-mails")
+    ap.add_argument("--synthetic-dir", default="", help="phase 3: add data/synthetic train split (directory or 'default')")
+    ap.add_argument("--syn-weight", type=float, default=10.0, help="count weight of synthetic n-grams in probabilities")
     ap.add_argument("--scoring", choices=("greedy", "interp"), default="interp")
     ap.add_argument("--beta", type=float, default=1.0)
     args = ap.parse_args(argv)
@@ -371,18 +538,34 @@ def main(argv=None) -> int:
     log(f"{len(docs):,} ham documents kept: {dict(src_counts)}")
     vocab, dropped, df = build_vocab(docs, args.min_docs, args.single_source_df)
     log(f"vocabulary: {len(vocab) - tp.N_SPECIAL:,} words; dropped by rule: {dropped}")
+    syn_meta = None
+    syn_train: list = []
+    if args.synthetic_dir:
+        from . import synthetic as syn
+        rows = syn.load_all(None if args.synthetic_dir == "default" else Path(args.synthetic_dir))
+        parts_ = syn.split(rows)
+        syn_train = syn_docs_from_rows(parts_["train"])
+        sv = syn_vocab(syn_train)
+        vocab = merge_vocab(vocab, df, sv)
+        log(f"synthetic: {len(syn_train)} train e-mails, {len(sv)} admitted words, vocabulary now {len(vocab) - tp.N_SPECIAL:,}")
+        syn_meta = {"min_docs": SYN_MIN_DOCS, "min_slices": SYN_MIN_SLICES, "weight": args.syn_weight,
+                    "split_seed": syn.SPLIT_SEED, "train_emails": len(syn_train),
+                    "split_sizes": {k: len(v) for k, v in parts_.items()}}
     word2id = {w: i for i, w in enumerate(vocab)}
     flat, doc_off = encode_docs(docs, word2id)
     n_docs = len(docs)
     del docs
     log(f"encoded {len(flat):,} ids")
     relaxed = (args.relaxed_min_docs, args.relaxed_top_words) if args.relaxed_min_docs else None
-    arrays = build_tables(flat, doc_off, args.min_docs, log, relaxed)
+    if syn_meta:
+        arrays = build_tables_combined(flat, doc_off, syn_train, word2id, args.min_docs, log, relaxed, args.syn_weight)
+    else:
+        arrays = build_tables(flat, doc_off, args.min_docs, log, relaxed)
 
     out_dir = save_artifact(
         Path(args.out), vocab, arrays, min_docs=args.min_docs, version=args.version,
         thresholds={k: {"first": args.tau_first, "cont": args.tau_cont} for k in ("next", "complete", "complete_long", "extend", "exact")},
-        relaxed=relaxed, params={"scoring": args.scoring, "beta": args.beta, "delta": 2.0},
+        relaxed=relaxed, params={"scoring": args.scoring, "beta": args.beta, "delta": 2.0}, synthetic=syn_meta,
         training={
             "sources": list(SOURCES) + ([STRIPPED] if args.include_stripped else []),
             "train_ham_docs": n_docs, "sources_docs": dict(src_counts), "tokens": int(len(flat)),

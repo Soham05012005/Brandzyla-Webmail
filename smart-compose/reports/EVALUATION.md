@@ -117,3 +117,23 @@ modern transactional and marketing-style mail. Leakage on this set: 0 violations
 | artifact <= 50 MB; training RAM <= 2.5 GB | met: 0.6 MB; 276 MB peak |
 Two of six targets are met only on validation or not at all, so **`models/LATEST` was not switched**; v2 is in
 `models/compose-20261210-29db45b/` and can be activated by writing its name into `LATEST`.
+
+## Phase 3: synthetic modern training e-mails
+
+Models: v1 `compose-20261210-1edbada` (stored thresholds), v2 `compose-20261210-29db45b` (stored thresholds), v3 `compose-20261210-0a43459` (thresholds tuned on old validation + synthetic validation, precision >= 60% overall and per position type). Test sets were run once for v3. The modern set is `spam-filter/eval/modern/ham.jsonl` (read-only, 1,020 positions, never trained on).
+
+| set | model | trigger | precision | chars saved per position | after-space trigger (precision) |
+|---|---|---|---|---|---|
+| modern (main) | v1 | 20.0% | 49.0% | 0.223 | 1.8% (33%) |
+| modern | v2 | 16.8% | 43.3% | 0.172 | 2.4% (25%) |
+| modern | v3 | 18.4% | 45.7% | 0.175 | 1.8% (17%) |
+| old test | v1 | 26.2% | 61.1% | 0.81 | 5.1% |
+| old test | v2 | 21.0% | 61.0% | 0.77 | 6.5% |
+| old test | v3 | 23.1% | 62.9% | 0.81 | 6.5% (64%) |
+| synthetic test (636 positions) | v1 | 28.0% | 56.7% | 0.379 | 3.8% (38%) |
+| synthetic test | v2 | 22.8% | 50.3% | 0.283 | 5.2% (36%) |
+| synthetic test | v3 | 25.2% | 58.8% | 0.325 | 4.7% (40%) |
+
+Synthetic validation (v3, tuned on it): trigger 25.1%, precision 65.8%, 0.386 chars per position.
+
+Decision: v3 improves precision on the old test and on synthetic text, but on the modern set it is below v1 on both chars per position and precision, so LATEST stays on v1. Checks for v3: leakage 0 violations (2,725 suggestions checked, independent checker), latency p50 0.33 ms / p99 0.8 ms, artifact 0.7 MB, training peak RSS 291 MB. Modern-set precision stays below 60% for every model; the thresholds are tuned on old and synthetic mail, not on the modern set.

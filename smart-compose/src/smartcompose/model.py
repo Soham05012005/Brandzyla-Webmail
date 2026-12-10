@@ -22,6 +22,7 @@ MULTS = [0x9E3779B97F4A7C15, 0xC2B2AE3D27D4EB4F, 0x165667B19E3779F9, 0xD6E8FEB86
          0xC4CEB9FE1A85EC53]
 MAX_ORDER = 5  # n-gram order; context length is at most MAX_ORDER - 1
 MIN_DOCS_FLOOR = 10
+SYN_FLOOR = 3  # synthetic-only n-grams (fictional text) need at least this many e-mails
 DATA_FILES = ("vocab.json", "ngrams.npz")
 
 
@@ -216,14 +217,21 @@ class ComposeModel:
     def _check_min_docs(t: Table, trained_min: int, meta: dict) -> None:
         """Every stored n-gram must satisfy the document-count rule (strict, or the relaxed common-word one)."""
         relaxed = meta.get("relaxed")
+        syn = meta.get("synthetic")
+        if t.rel is not None and (t.rel == 2).any():
+            if not syn or int(syn.get("min_docs", 0)) < SYN_FLOOR or int(syn.get("min_slices", 0)) < 2:
+                raise ModelLoadError("synthetic-only n-grams without a valid synthetic rule in metadata")
+            if (t.df[t.rel == 2] < int(syn["min_docs"])).any():
+                raise ModelLoadError("artifact contains synthetic n-grams below the synthetic min_docs")
+        mask = np.ones(len(t.df), dtype=bool) if t.rel is None else (t.rel != 2)
         if t.rel is None or not relaxed:
-            if (t.df < trained_min).any():
+            if (t.df[mask] < trained_min).any():
                 raise ModelLoadError("artifact contains n-grams below its min_docs")
             return
         rmin = int(relaxed["min_docs"])
         if rmin < MIN_DOCS_FLOOR:
             raise ModelLoadError(f"relaxed min_docs={rmin} is below the floor of {MIN_DOCS_FLOOR}")
-        if ((t.df < trained_min) & (t.rel == 0)).any() or (t.df < rmin).any():
+        if ((t.df < trained_min) & (t.rel == 0)).any() or (t.df[mask] < rmin).any():
             raise ModelLoadError("artifact contains n-grams below its document-count rule")
 
     # ------------------------------------------------------------------ lookups
