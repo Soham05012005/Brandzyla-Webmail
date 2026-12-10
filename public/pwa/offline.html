@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/pwa/icon-192.png" type="image/png">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; base-uri 'none'">
+  <title>Offline · Brandzyla Mail</title>
+  <style>
+    :root { color-scheme: light dark; --canvas: #f2f6fb; --surface: #fff; --ink: #14243a; --muted: #415773; --line: #d5e0ee; --focus: #245b98; }
+    @media (prefers-color-scheme: dark) {
+      :root { --canvas: #101d30; --surface: #192a41; --ink: #e4efff; --muted: #bbcce2; --line: #3c506b; --focus: #60a5fa; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      background: var(--canvas);
+      color: var(--ink);
+      font: 1rem/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    main { width: min(100%, 29rem); padding: clamp(1.4rem, 6vw, 2.6rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; }
+    .brand img { border-radius: 0.55rem; }
+    h1 { margin: 1.4rem 0 0.5rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; }
+    p { margin: 0.6rem 0 1.4rem; color: var(--muted); }
+    button { min-height: 44px; border: 0; border-radius: 0.55rem; padding: 0.55rem 1rem; background: #ff572e; color: #101d30; font: inherit; font-weight: 700; cursor: pointer; }
+    button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><img src="/pwa/icon-192.png" alt="" width="36" height="36">Brandzyla Mail</div>
+    <h1>You’re offline</h1>
+    <p>Reconnect to open your mailbox. Local drafts remain in this browser, and no email was delivered.</p>
+    <form method="get"><button type="submit">Try again</button></form>
+  </main>
+</body>
+</html>
