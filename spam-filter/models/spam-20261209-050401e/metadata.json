@@ -1,0 +1,441 @@
+{
+  "model_version": "spam-20261209-050401e",
+  "created_at": "2026-12-09T12:14:50+00:00",
+  "preprocess_version": "1",
+  "python_version": "3.13.14",
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.5.5",
+  "artifact_sha256": "050401ede3e51dcbc9b36faade2f85484e169f52c884241b739fd5c11e72632f",
+  "thresholds": {
+    "spam": 0.8956250922343939,
+    "suspicious": 0.3936001147120509
+  },
+  "threshold_policy": {
+    "spam_max_fpr": 0.001,
+    "suspicious_max_fpr": 0.01,
+    "selected_on": "validation"
+  },
+  "metrics": {
+    "validation": {
+      "rows": 22051,
+      "roc_auc": 0.9997901637907111,
+      "pr_auc": 0.9997804700259463,
+      "tiers": {
+        "spam": {
+          "threshold": 0.8956250922343939,
+          "tp": 10857,
+          "fp": 10,
+          "fn": 267,
+          "tn": 10917,
+          "n_spam": 11124,
+          "n_ham": 10927,
+          "fpr": 0.0009151642719868216,
+          "recall": 0.9759978425026968,
+          "precision": 0.9990797828287475
+        },
+        "suspicious": {
+          "threshold": 0.3936001147120509,
+          "tp": 11101,
+          "fp": 99,
+          "fn": 23,
+          "tn": 10828,
+          "n_spam": 11124,
+          "n_ham": 10927,
+          "fpr": 0.009060126292669534,
+          "recall": 0.9979323984178353,
+          "precision": 0.9911607142857143
+        }
+      },
+      "per_source": {
+        "CEAS_08.csv": {
+          "rows": 4477,
+          "n_ham": 2379,
+          "n_spam": 2098,
+          "roc_auc": 0.9998759802866758,
+          "spam": {
+            "fp": 0,
+            "fn": 28,
+            "fpr": 0.0,
+            "recall": 0.9866539561487131
+          },
+          "suspicious": {
+            "fp": 19,
+            "fn": 3,
+            "fpr": 0.007986548970155528,
+            "recall": 0.9985700667302193
+          }
+        },
+        "Enron.csv": {
+          "rows": 4071,
+          "n_ham": 2200,
+          "n_spam": 1871,
+          "roc_auc": 0.999651620426607,
+          "spam": {
+            "fp": 2,
+            "fn": 77,
+            "fpr": 0.0009090909090909091,
+            "recall": 0.9588455371459113
+          },
+          "suspicious": {
+            "fp": 18,
+            "fn": 6,
+            "fpr": 0.008181818181818182,
+            "recall": 0.9967931587386424
+          }
+        },
+        "Ling.csv": {
+          "rows": 438,
+          "n_ham": 370,
+          "n_spam": 68,
+          "roc_auc": 0.9996025437201908,
+          "spam": {
+            "fp": 0,
+            "fn": 10,
+            "fpr": 0.0,
+            "recall": 0.8529411764705882
+          },
+          "suspicious": {
+            "fp": 2,
+            "fn": 2,
+            "fpr": 0.005405405405405406,
+            "recall": 0.9705882352941176
+          }
+        },
+        "Nazario.csv": {
+          "rows": 199,
+          "n_ham": 0,
+          "n_spam": 199,
+          "roc_auc": null,
+          "spam": {
+            "fp": 0,
+            "fn": 21,
+            "fpr": null,
+            "recall": 0.8944723618090452
+          },
+          "suspicious": {
+            "fp": 0,
+            "fn": 2,
+            "fpr": null,
+            "recall": 0.9899497487437185
+          }
+        },
+        "Nigerian_Fraud.csv": {
+          "rows": 466,
+          "n_ham": 0,
+          "n_spam": 466,
+          "roc_auc": null,
+          "spam": {
+            "fp": 0,
+            "fn": 6,
+            "fpr": null,
+            "recall": 0.9871244635193133
+          },
+          "suspicious": {
+            "fp": 0,
+            "fn": 0,
+            "fpr": null,
+            "recall": 1.0
+          }
+        },
+        "SpamAssasin.csv": {
+          "rows": 798,
+          "n_ham": 620,
+          "n_spam": 178,
+          "roc_auc": 0.9988039144617614,
+          "spam": {
+            "fp": 0,
+            "fn": 16,
+            "fpr": 0.0,
+            "recall": 0.9101123595505618
+          },
+          "suspicious": {
+            "fp": 10,
+            "fn": 2,
+            "fpr": 0.016129032258064516,
+            "recall": 0.9887640449438202
+          }
+        },
+        "phishing_email.csv": {
+          "rows": 11602,
+          "n_ham": 5358,
+          "n_spam": 6244,
+          "roc_auc": 0.9997992548397039,
+          "spam": {
+            "fp": 8,
+            "fn": 109,
+            "fpr": 0.0014930944382232176,
+            "recall": 0.9825432415118514
+          },
+          "suspicious": {
+            "fp": 50,
+            "fn": 8,
+            "fpr": 0.00933184023889511,
+            "recall": 0.9987187700192185
+          }
+        }
+      }
+    },
+    "test": {
+      "rows": 21817,
+      "roc_auc": 0.9998489647656735,
+      "pr_auc": 0.9998542960365541,
+      "tiers": {
+        "spam": {
+          "threshold": 0.8956250922343939,
+          "tp": 10798,
+          "fp": 6,
+          "fn": 239,
+          "tn": 10774,
+          "n_spam": 11037,
+          "n_ham": 10780,
+          "fpr": 0.0005565862708719852,
+          "recall": 0.9783455649180031,
+          "precision": 0.9994446501295816
+        },
+        "suspicious": {
+          "threshold": 0.3936001147120509,
+          "tp": 11018,
+          "fp": 80,
+          "fn": 19,
+          "tn": 10700,
+          "n_spam": 11037,
+          "n_ham": 10780,
+          "fpr": 0.0074211502782931356,
+          "recall": 0.9982785177131467,
+          "precision": 0.9927914939628762
+        }
+      },
+      "per_source": {
+        "CEAS_08.csv": {
+          "rows": 4343,
+          "n_ham": 2262,
+          "n_spam": 2081,
+          "roc_auc": 0.9999677091923856,
+          "spam": {
+            "fp": 2,
+            "fn": 21,
+            "fpr": 0.0008841732979664014,
+            "recall": 0.9899086977414705
+          },
+          "suspicious": {
+            "fp": 20,
+            "fn": 0,
+            "fpr": 0.008841732979664015,
+            "recall": 1.0
+          }
+        },
+        "Enron.csv": {
+          "rows": 4067,
+          "n_ham": 2209,
+          "n_spam": 1858,
+          "roc_auc": 0.999886461149978,
+          "spam": {
+            "fp": 0,
+            "fn": 61,
+            "fpr": 0.0,
+            "recall": 0.9671689989235738
+          },
+          "suspicious": {
+            "fp": 20,
+            "fn": 6,
+            "fpr": 0.009053870529651425,
+            "recall": 0.9967707212055974
+          }
+        },
+        "Ling.csv": {
+          "rows": 426,
+          "n_ham": 363,
+          "n_spam": 63,
+          "roc_auc": 0.9983820892911802,
+          "spam": {
+            "fp": 1,
+            "fn": 5,
+            "fpr": 0.0027548209366391185,
+            "recall": 0.9206349206349206
+          },
+          "suspicious": {
+            "fp": 2,
+            "fn": 0,
+            "fpr": 0.005509641873278237,
+            "recall": 1.0
+          }
+        },
+        "Nazario.csv": {
+          "rows": 205,
+          "n_ham": 0,
+          "n_spam": 205,
+          "roc_auc": null,
+          "spam": {
+            "fp": 0,
+            "fn": 17,
+            "fpr": null,
+            "recall": 0.9170731707317074
+          },
+          "suspicious": {
+            "fp": 0,
+            "fn": 3,
+            "fpr": null,
+            "recall": 0.9853658536585366
+          }
+        },
+        "Nigerian_Fraud.csv": {
+          "rows": 451,
+          "n_ham": 0,
+          "n_spam": 451,
+          "roc_auc": null,
+          "spam": {
+            "fp": 0,
+            "fn": 4,
+            "fpr": null,
+            "recall": 0.991130820399113
+          },
+          "suspicious": {
+            "fp": 0,
+            "fn": 1,
+            "fpr": null,
+            "recall": 0.9977827050997783
+          }
+        },
+        "SpamAssasin.csv": {
+          "rows": 819,
+          "n_ham": 640,
+          "n_spam": 179,
+          "roc_auc": 0.9999039804469274,
+          "spam": {
+            "fp": 0,
+            "fn": 10,
+            "fpr": 0.0,
+            "recall": 0.9441340782122905
+          },
+          "suspicious": {
+            "fp": 8,
+            "fn": 0,
+            "fpr": 0.0125,
+            "recall": 1.0
+          }
+        },
+        "phishing_email.csv": {
+          "rows": 11506,
+          "n_ham": 5306,
+          "n_spam": 6200,
+          "roc_auc": 0.9999079556922778,
+          "spam": {
+            "fp": 3,
+            "fn": 121,
+            "fpr": 0.0005653976630229929,
+            "recall": 0.9804838709677419
+          },
+          "suspicious": {
+            "fp": 30,
+            "fn": 9,
+            "fpr": 0.005653976630229929,
+            "recall": 0.9985483870967742
+          }
+        }
+      }
+    }
+  },
+  "training_data": {
+    "files": {
+      "spam_train.csv": "89b84b7b97d70537467d5a4b329c0ecbe7f92b55f580cb02bea659f7830176ad",
+      "spam_validation.csv": "d244ad84310c461638ac63819a2608d853371e5abef3531cea2b7504f56a52db",
+      "spam_test.csv": "a813245971bceae50726f1fdd3ac38655a80b10df883b014364874559eee89e8"
+    },
+    "rows": {
+      "train": 115689,
+      "validation": 22051,
+      "test": 21817,
+      "validation_before_dedup": 24625,
+      "test_before_dedup": 24703
+    },
+    "deduplicated_against_train": true,
+    "quick": false,
+    "extra_train": {
+      "files": {
+        "intern_train.jsonl": "c5ab6b035c4876f4bc7d9e712c91081a28721ec9c06e5588c0a40fc1eaad3bf7"
+      },
+      "rows": 552,
+      "spam": 511,
+      "ham": 41
+    }
+  },
+  "config": {
+    "selected_model": "word_char_lr",
+    "seed": 42,
+    "weighting": "none",
+    "weight_clip": [
+      0.25,
+      4.0
+    ],
+    "threshold_method": "pooled",
+    "hyperparameters": {
+      "memory": null,
+      "steps": "[('features', FeatureUnion(transformer_list=[('word',\n                                TfidfVectorizer(dtype=<class 'numpy.float32'>,\n                                                lowercase=False,\n                                                max_features=200000, min_df=2,\n                                                ngram_range=(1, 2),\n                                                sublinear_tf=True)),\n                               ('char',\n                                TfidfVectorizer(analyzer='char_wb',\n                                                dtype=<class 'numpy.float32'>,\n                                                lowercase=False,\n                                                max_features=250000, min_df=3,\n                                                ngram_range=(3, 5),\n                                                sublinear_tf=True))])), ('clf', LogisticRegression(C=10.0, class_weight='balanced', random_state=42,\n                   solver='liblinear'))]",
+      "transform_input": null,
+      "verbose": false,
+      "features__n_jobs": null,
+      "features__transformer_list": "[('word', TfidfVectorizer(dtype=<class 'numpy.float32'>, lowercase=False,\n                max_features=200000, min_df=2, ngram_range=(1, 2),\n                sublinear_tf=True)), ('char', TfidfVectorizer(analyzer='char_wb', dtype=<class 'numpy.float32'>,\n                lowercase=False, max_features=250000, min_df=3,\n                ngram_range=(3, 5), sublinear_tf=True))]",
+      "features__transformer_weights": null,
+      "features__verbose": false,
+      "features__verbose_feature_names_out": true,
+      "features__word__analyzer": "word",
+      "features__word__binary": false,
+      "features__word__decode_error": "strict",
+      "features__word__encoding": "utf-8",
+      "features__word__input": "content",
+      "features__word__lowercase": false,
+      "features__word__max_df": 1.0,
+      "features__word__max_features": 200000,
+      "features__word__min_df": 2,
+      "features__word__ngram_range": "(1, 2)",
+      "features__word__norm": "l2",
+      "features__word__smooth_idf": true,
+      "features__word__stop_words": null,
+      "features__word__strip_accents": null,
+      "features__word__sublinear_tf": true,
+      "features__word__token_pattern": "(?u)\\b\\w\\w+\\b",
+      "features__word__use_idf": true,
+      "features__word__vocabulary": null,
+      "features__char__analyzer": "char_wb",
+      "features__char__binary": false,
+      "features__char__decode_error": "strict",
+      "features__char__encoding": "utf-8",
+      "features__char__input": "content",
+      "features__char__lowercase": false,
+      "features__char__max_df": 1.0,
+      "features__char__max_features": 250000,
+      "features__char__min_df": 3,
+      "features__char__ngram_range": "(3, 5)",
+      "features__char__norm": "l2",
+      "features__char__smooth_idf": true,
+      "features__char__stop_words": null,
+      "features__char__strip_accents": null,
+      "features__char__sublinear_tf": true,
+      "features__char__token_pattern": "(?u)\\b\\w\\w+\\b",
+      "features__char__use_idf": true,
+      "features__char__vocabulary": null,
+      "clf__C": 10.0,
+      "clf__class_weight": "balanced",
+      "clf__dual": false,
+      "clf__fit_intercept": true,
+      "clf__intercept_scaling": 1,
+      "clf__l1_ratio": 0.0,
+      "clf__max_iter": 100,
+      "clf__n_jobs": null,
+      "clf__penalty": "deprecated",
+      "clf__random_state": 42,
+      "clf__solver": "liblinear",
+      "clf__tol": 0.0001,
+      "clf__verbose": 0,
+      "clf__warm_start": false
+    }
+  },
+  "short_message_policy": {
+    "max_tokens": 8,
+    "require_no_url": true,
+    "thresholds": {
+      "spam": 0.99,
+      "suspicious": 0.6
+    }
+  }
+}

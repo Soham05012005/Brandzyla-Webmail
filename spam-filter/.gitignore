@@ -1,0 +1,17 @@
+﻿.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# Trained artifacts are large; publish them to the model registry/bucket instead.
+models/*/model.joblib
+# The live model (v2) is committed so the service runs from the repo.
+!models/spam-20261209-050401e/model.joblib
+feedback/
+.cache/
+reports/*.tmp
+# Real emails are private: never commit them.
+eval/modern/real/
+
+# Extra labelled training mail (private)
+data/extra/

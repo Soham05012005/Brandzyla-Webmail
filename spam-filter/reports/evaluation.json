@@ -1,0 +1,795 @@
+{
+  "model_version": "spam-20261209-ebfe262",
+  "created_at": "2026-12-09T09:40:28+00:00",
+  "quick": false,
+  "preprocess_version": "1",
+  "selected_model": "word_char_lr",
+  "leakage_audit": {
+    "rule": "drop val rows matching train; drop test rows matching train or val",
+    "fingerprints": {
+      "exact": "normalized text",
+      "set": "sorted unique content tokens",
+      "head": "first 30 content tokens"
+    },
+    "pairs": {
+      "validation_in_train": {
+        "rows": 24625,
+        "exact": 1434,
+        "set": 1544,
+        "head": 1957,
+        "any": 2574,
+        "any_pct": 10.453,
+        "label_conflicts": 0
+      },
+      "test_in_train": {
+        "rows": 24703,
+        "exact": 1478,
+        "set": 1581,
+        "head": 2013,
+        "any": 2671,
+        "any_pct": 10.812,
+        "label_conflicts": 0
+      },
+      "test_in_validation": {
+        "rows": 24703,
+        "exact": 1089,
+        "set": 1151,
+        "head": 1199,
+        "any": 1598,
+        "any_pct": 6.469,
+        "label_conflicts": 0
+      }
+    },
+    "per_source": {
+      "validation": [
+        {
+          "source": "CEAS_08.csv",
+          "rows": 5821,
+          "leaked": 1344,
+          "pct": 23.09
+        },
+        {
+          "source": "Enron.csv",
+          "rows": 4480,
+          "leaked": 409,
+          "pct": 9.13
+        },
+        {
+          "source": "Ling.csv",
+          "rows": 443,
+          "leaked": 5,
+          "pct": 1.13
+        },
+        {
+          "source": "Nazario.csv",
+          "rows": 214,
+          "leaked": 15,
+          "pct": 7.01
+        },
+        {
+          "source": "Nigerian_Fraud.csv",
+          "rows": 502,
+          "leaked": 36,
+          "pct": 7.17
+        },
+        {
+          "source": "SpamAssasin.csv",
+          "rows": 874,
+          "leaked": 76,
+          "pct": 8.7
+        },
+        {
+          "source": "phishing_email.csv",
+          "rows": 12291,
+          "leaked": 689,
+          "pct": 5.61
+        }
+      ],
+      "validation_by_label": {
+        "ham": {
+          "rows": 11853,
+          "leaked": 926
+        },
+        "spam": {
+          "rows": 12772,
+          "leaked": 1648
+        }
+      },
+      "test": [
+        {
+          "source": "CEAS_08.csv",
+          "rows": 5799,
+          "leaked": 1456,
+          "pct": 25.11
+        },
+        {
+          "source": "Enron.csv",
+          "rows": 4561,
+          "leaked": 494,
+          "pct": 10.83
+        },
+        {
+          "source": "Ling.csv",
+          "rows": 436,
+          "leaked": 10,
+          "pct": 2.29
+        },
+        {
+          "source": "Nazario.csv",
+          "rows": 218,
+          "leaked": 13,
+          "pct": 5.96
+        },
+        {
+          "source": "Nigerian_Fraud.csv",
+          "rows": 517,
+          "leaked": 66,
+          "pct": 12.77
+        },
+        {
+          "source": "SpamAssasin.csv",
+          "rows": 904,
+          "leaked": 85,
+          "pct": 9.4
+        },
+        {
+          "source": "phishing_email.csv",
+          "rows": 12268,
+          "leaked": 762,
+          "pct": 6.21
+        }
+      ],
+      "test_by_label": {
+        "ham": {
+          "rows": 11882,
+          "leaked": 1102
+        },
+        "spam": {
+          "rows": 12821,
+          "leaked": 1784
+        }
+      }
+    },
+    "rows": {
+      "train": {
+        "before": 115137,
+        "after": 115137
+      },
+      "validation": {
+        "before": 24625,
+        "after": 22051
+      },
+      "test": {
+        "before": 24703,
+        "after": 21817
+      }
+    },
+    "substantial": true
+  },
+  "candidates": [
+    {
+      "name": "intern_baseline_word_lr",
+      "fit_seconds": 51.102200984954834,
+      "roc_auc": 0.9992227685236276,
+      "pr_auc": 0.9992623513788661,
+      "recall_at_fpr_0.001": 0.9106436533621,
+      "recall_at_fpr_0.01": 0.9881337648327939,
+      "recall_at_fpr_0.005": 0.9775260697590795
+    },
+    {
+      "name": "word_char_lr",
+      "fit_seconds": 275.50402760505676,
+      "roc_auc": 0.9997791726052798,
+      "pr_auc": 0.9997677690123599,
+      "recall_at_fpr_0.001": 0.9761776339446242,
+      "recall_at_fpr_0.01": 0.9983818770226537,
+      "recall_at_fpr_0.005": 0.9946961524631428
+    },
+    {
+      "name": "word_char_sgd",
+      "fit_seconds": 194.52750205993652,
+      "roc_auc": 0.9997429411826456,
+      "pr_auc": 0.9997347829782962,
+      "recall_at_fpr_0.001": 0.9721323265012586,
+      "recall_at_fpr_0.01": 0.9975728155339806,
+      "recall_at_fpr_0.005": 0.9938870909744696
+    }
+  ],
+  "thresholds": {
+    "spam": 0.8935345556482833,
+    "suspicious": 0.34159692369613576
+  },
+  "threshold_policy": {
+    "spam_max_fpr": 0.001,
+    "suspicious_max_fpr": 0.01,
+    "selected_on": "validation"
+  },
+  "metrics": {
+    "validation": {
+      "rows": 22051,
+      "roc_auc": 0.9997791726052798,
+      "pr_auc": 0.9997677690123599,
+      "tiers": {
+        "spam": {
+          "threshold": 0.8935345556482833,
+          "tp": 10859,
+          "fp": 10,
+          "fn": 265,
+          "tn": 10917,
+          "n_spam": 11124,
+          "n_ham": 10927,
+          "fpr": 0.0009151642719868216,
+          "recall": 0.9761776339446242,
+          "precision": 0.9990799521575122
+        },
+        "suspicious": {
+          "threshold": 0.34159692369613576,
+          "tp": 11106,
+          "fp": 107,
+          "fn": 18,
+          "tn": 10820,
+          "n_spam": 11124,
+          "n_ham": 10927,
+          "fpr": 0.009792257710258991,
+          "recall": 0.9983818770226537,
+          "precision": 0.9904575046820655
+        }
+      },
+      "per_source": {
+        "CEAS_08.csv": {
+          "rows": 4477,
+          "n_ham": 2379,
+          "n_spam": 2098,
+          "roc_auc": 0.9998779838361642,
+          "spam": {
+            "fp": 0,
+            "fn": 26,
+            "fpr": 0.0,
+            "recall": 0.9876072449952336
+          },
+          "suspicious": {
+            "fp": 21,
+            "fn": 3,
+            "fpr": 0.008827238335435058,
+            "recall": 0.9985700667302193
+          }
+        },
+        "Enron.csv": {
+          "rows": 4071,
+          "n_ham": 2200,
+          "n_spam": 1871,
+          "roc_auc": 0.9996132355084787,
+          "spam": {
+            "fp": 2,
+            "fn": 78,
+            "fpr": 0.0009090909090909091,
+            "recall": 0.9583110636023516
+          },
+          "suspicious": {
+            "fp": 21,
+            "fn": 4,
+            "fpr": 0.009545454545454546,
+            "recall": 0.9978621058257616
+          }
+        },
+        "Ling.csv": {
+          "rows": 438,
+          "n_ham": 370,
+          "n_spam": 68,
+          "roc_auc": 0.999483306836248,
+          "spam": {
+            "fp": 0,
+            "fn": 12,
+            "fpr": 0.0,
+            "recall": 0.8235294117647058
+          },
+          "suspicious": {
+            "fp": 2,
+            "fn": 1,
+            "fpr": 0.005405405405405406,
+            "recall": 0.9852941176470589
+          }
+        },
+        "Nazario.csv": {
+          "rows": 199,
+          "n_ham": 0,
+          "n_spam": 199,
+          "roc_auc": null,
+          "spam": {
+            "fp": 0,
+            "fn": 22,
+            "fpr": null,
+            "recall": 0.8894472361809045
+          },
+          "suspicious": {
+            "fp": 0,
+            "fn": 1,
+            "fpr": null,
+            "recall": 0.9949748743718593
+          }
+        },
+        "Nigerian_Fraud.csv": {
+          "rows": 466,
+          "n_ham": 0,
+          "n_spam": 466,
+          "roc_auc": null,
+          "spam": {
+            "fp": 0,
+            "fn": 5,
+            "fpr": null,
+            "recall": 0.9892703862660944
+          },
+          "suspicious": {
+            "fp": 0,
+            "fn": 0,
+            "fpr": null,
+            "recall": 1.0
+          }
+        },
+        "SpamAssasin.csv": {
+          "rows": 798,
+          "n_ham": 620,
+          "n_spam": 178,
+          "roc_auc": 0.9990485683218557,
+          "spam": {
+            "fp": 0,
+            "fn": 16,
+            "fpr": 0.0,
+            "recall": 0.9101123595505618
+          },
+          "suspicious": {
+            "fp": 9,
+            "fn": 1,
+            "fpr": 0.014516129032258065,
+            "recall": 0.9943820224719101
+          }
+        },
+        "phishing_email.csv": {
+          "rows": 11602,
+          "n_ham": 5358,
+          "n_spam": 6244,
+          "roc_auc": 0.9997892414941562,
+          "spam": {
+            "fp": 8,
+            "fn": 106,
+            "fpr": 0.0014930944382232176,
+            "recall": 0.9830237027546445
+          },
+          "suspicious": {
+            "fp": 54,
+            "fn": 8,
+            "fpr": 0.010078387458006719,
+            "recall": 0.9987187700192185
+          }
+        }
+      }
+    },
+    "test": {
+      "rows": 21817,
+      "roc_auc": 0.9998511416229741,
+      "pr_auc": 0.9998554373195009,
+      "tiers": {
+        "spam": {
+          "threshold": 0.8935345556482833,
+          "tp": 10802,
+          "fp": 4,
+          "fn": 235,
+          "tn": 10776,
+          "n_spam": 11037,
+          "n_ham": 10780,
+          "fpr": 0.00037105751391465676,
+          "recall": 0.9787079822415512,
+          "precision": 0.9996298352766981
+        },
+        "suspicious": {
+          "threshold": 0.34159692369613576,
+          "tp": 11018,
+          "fp": 87,
+          "fn": 19,
+          "tn": 10693,
+          "n_spam": 11037,
+          "n_ham": 10780,
+          "fpr": 0.008070500927643784,
+          "recall": 0.9982785177131467,
+          "precision": 0.9921656911301215
+        }
+      },
+      "per_source": {
+        "CEAS_08.csv": {
+          "rows": 4343,
+          "n_ham": 2262,
+          "n_spam": 2081,
+          "roc_auc": 0.9999708957852423,
+          "spam": {
+            "fp": 2,
+            "fn": 18,
+            "fpr": 0.0008841732979664014,
+            "recall": 0.9913503123498318
+          },
+          "suspicious": {
+            "fp": 21,
+            "fn": 0,
+            "fpr": 0.009283819628647215,
+            "recall": 1.0
+          }
+        },
+        "Enron.csv": {
+          "rows": 4067,
+          "n_ham": 2209,
+          "n_spam": 1858,
+          "roc_auc": 0.9998672131475064,
+          "spam": {
+            "fp": 0,
+            "fn": 66,
+            "fpr": 0.0,
+            "recall": 0.9644779332615716
+          },
+          "suspicious": {
+            "fp": 20,
+            "fn": 7,
+            "fpr": 0.009053870529651425,
+            "recall": 0.996232508073197
+          }
+        },
+        "Ling.csv": {
+          "rows": 426,
+          "n_ham": 363,
+          "n_spam": 63,
+          "roc_auc": 0.9984258166076347,
+          "spam": {
+            "fp": 1,
+            "fn": 4,
+            "fpr": 0.0027548209366391185,
+            "recall": 0.9365079365079365
+          },
+          "suspicious": {
+            "fp": 3,
+            "fn": 0,
+            "fpr": 0.008264462809917356,
+            "recall": 1.0
+          }
+        },
+        "Nazario.csv": {
+          "rows": 205,
+          "n_ham": 0,
+          "n_spam": 205,
+          "roc_auc": null,
+          "spam": {
+            "fp": 0,
+            "fn": 17,
+            "fpr": null,
+            "recall": 0.9170731707317074
+          },
+          "suspicious": {
+            "fp": 0,
+            "fn": 3,
+            "fpr": null,
+            "recall": 0.9853658536585366
+          }
+        },
+        "Nigerian_Fraud.csv": {
+          "rows": 451,
+          "n_ham": 0,
+          "n_spam": 451,
+          "roc_auc": null,
+          "spam": {
+            "fp": 0,
+            "fn": 4,
+            "fpr": null,
+            "recall": 0.991130820399113
+          },
+          "suspicious": {
+            "fp": 0,
+            "fn": 1,
+            "fpr": null,
+            "recall": 0.9977827050997783
+          }
+        },
+        "SpamAssasin.csv": {
+          "rows": 819,
+          "n_ham": 640,
+          "n_spam": 179,
+          "roc_auc": 0.9998952513966481,
+          "spam": {
+            "fp": 0,
+            "fn": 10,
+            "fpr": 0.0,
+            "recall": 0.9441340782122905
+          },
+          "suspicious": {
+            "fp": 6,
+            "fn": 0,
+            "fpr": 0.009375,
+            "recall": 1.0
+          }
+        },
+        "phishing_email.csv": {
+          "rows": 11506,
+          "n_ham": 5306,
+          "n_spam": 6200,
+          "roc_auc": 0.999909262794402,
+          "spam": {
+            "fp": 1,
+            "fn": 116,
+            "fpr": 0.00018846588767433095,
+            "recall": 0.9812903225806452
+          },
+          "suspicious": {
+            "fp": 37,
+            "fn": 8,
+            "fpr": 0.006973237843950245,
+            "recall": 0.9987096774193548
+          }
+        }
+      }
+    }
+  },
+  "intern_baseline": {
+    "rows": [
+      {
+        "label": "intern recipe (normalized text), 0.5% FPR threshold",
+        "fpr": 0.005287569573283859,
+        "recall": 0.9784361692488901,
+        "fp": 57,
+        "fn": 238,
+        "threshold": 0.6683474571750525
+      },
+      {
+        "label": "intern recipe, spam tier (0.1% FPR)",
+        "fpr": 0.0010204081632653062,
+        "recall": 0.9188185195252333,
+        "fp": 11,
+        "fn": 896,
+        "threshold": 0.8500267247724712
+      },
+      {
+        "label": "intern recipe, suspicious tier (1% FPR)",
+        "fpr": 0.010018552875695733,
+        "recall": 0.9885838543082359,
+        "fp": 108,
+        "fn": 126,
+        "threshold": 0.5581779413111515
+      },
+      {
+        "label": "word_char_lr, 0.5% FPR threshold",
+        "fpr": 0.0035250463821892395,
+        "recall": 0.9957415964483103,
+        "fp": 38,
+        "fn": 47,
+        "threshold": 0.5728605614927417
+      },
+      {
+        "label": "word_char_lr, spam tier (0.1% FPR)",
+        "fpr": 0.00037105751391465676,
+        "recall": 0.9787079822415512,
+        "fp": 4,
+        "fn": 235,
+        "threshold": 0.8935345556482833
+      },
+      {
+        "label": "word_char_lr, suspicious tier (1% FPR)",
+        "fpr": 0.008070500927643784,
+        "recall": 0.9982785177131467,
+        "fp": 87,
+        "fn": 19,
+        "threshold": 0.34159692369613576
+      }
+    ]
+  },
+  "test_without_dedup_selected_model": {
+    "spam": {
+      "threshold": 0.8935345556482833,
+      "tp": 12575,
+      "fp": 5,
+      "fn": 246,
+      "tn": 11877,
+      "n_spam": 12821,
+      "n_ham": 11882,
+      "fpr": 0.0004208045783538125,
+      "recall": 0.9808127291162936,
+      "precision": 0.9996025437201908
+    },
+    "suspicious": {
+      "threshold": 0.34159692369613576,
+      "tp": 12801,
+      "fp": 90,
+      "fn": 20,
+      "tn": 11792,
+      "n_spam": 12821,
+      "n_ham": 11882,
+      "fpr": 0.007574482410368625,
+      "recall": 0.9984400592777475,
+      "precision": 0.9930183849197114
+    }
+  },
+  "loso": [
+    {
+      "held_out": "CEAS_08.csv",
+      "train_rows": 87657,
+      "n_ham": 5200,
+      "n_spam": 6420,
+      "dropped_dupes": 0,
+      "roc_auc": 0.9983527737838486,
+      "thresholds": {
+        "spam": 0.9576620757719966,
+        "suspicious": 0.4390160425292324
+      },
+      "spam": {
+        "threshold": 0.9576620757719966,
+        "tp": 5786,
+        "fp": 16,
+        "fn": 634,
+        "tn": 5184,
+        "n_spam": 6420,
+        "n_ham": 5200,
+        "fpr": 0.003076923076923077,
+        "recall": 0.9012461059190031,
+        "precision": 0.9972423302309549
+      },
+      "suspicious": {
+        "threshold": 0.4390160425292324,
+        "tp": 6400,
+        "fp": 138,
+        "fn": 20,
+        "tn": 5062,
+        "n_spam": 6420,
+        "n_ham": 5200,
+        "fpr": 0.02653846153846154,
+        "recall": 0.9968847352024922,
+        "precision": 0.9788926277148975
+      }
+    },
+    {
+      "held_out": "Enron.csv",
+      "train_rows": 94434,
+      "n_ham": 4787,
+      "n_spam": 4047,
+      "dropped_dupes": 207,
+      "roc_auc": 0.999523511833925,
+      "thresholds": {
+        "spam": 0.896494100742007,
+        "suspicious": 0.4074447150004415
+      },
+      "spam": {
+        "threshold": 0.896494100742007,
+        "tp": 3741,
+        "fp": 5,
+        "fn": 306,
+        "tn": 4782,
+        "n_spam": 4047,
+        "n_ham": 4787,
+        "fpr": 0.0010444955086693127,
+        "recall": 0.9243884358784284,
+        "precision": 0.9986652429257875
+      },
+      "suspicious": {
+        "threshold": 0.4074447150004415,
+        "tp": 4024,
+        "fp": 49,
+        "fn": 23,
+        "tn": 4738,
+        "n_spam": 4047,
+        "n_ham": 4787,
+        "fpr": 0.010236055984959264,
+        "recall": 0.9943167778601433,
+        "precision": 0.9879695556101153
+      }
+    },
+    {
+      "held_out": "SpamAssasin.csv",
+      "train_rows": 111109,
+      "n_ham": 1283,
+      "n_spam": 397,
+      "dropped_dupes": 98,
+      "roc_auc": 0.9978089765211025,
+      "thresholds": {
+        "spam": 0.8970071483558665,
+        "suspicious": 0.3476265168014447
+      },
+      "spam": {
+        "threshold": 0.8970071483558665,
+        "tp": 355,
+        "fp": 0,
+        "fn": 42,
+        "tn": 1283,
+        "n_spam": 397,
+        "n_ham": 1283,
+        "fpr": 0.0,
+        "recall": 0.8942065491183879,
+        "precision": 1.0
+      },
+      "suspicious": {
+        "threshold": 0.3476265168014447,
+        "tp": 392,
+        "fp": 46,
+        "fn": 5,
+        "tn": 1237,
+        "n_spam": 397,
+        "n_ham": 1283,
+        "fpr": 0.03585346843335931,
+        "recall": 0.9874055415617129,
+        "precision": 0.8949771689497716
+      }
+    },
+    {
+      "held_out": "Ling.csv",
+      "train_rows": 113157,
+      "n_ham": 740,
+      "n_spam": 137,
+      "dropped_dupes": 2,
+      "roc_auc": 0.9986979680410337,
+      "thresholds": {
+        "spam": 0.8959308712373927,
+        "suspicious": 0.37148777599194843
+      },
+      "spam": {
+        "threshold": 0.8959308712373927,
+        "tp": 117,
+        "fp": 2,
+        "fn": 20,
+        "tn": 738,
+        "n_spam": 137,
+        "n_ham": 740,
+        "fpr": 0.002702702702702703,
+        "recall": 0.8540145985401459,
+        "precision": 0.9831932773109243
+      },
+      "suspicious": {
+        "threshold": 0.37148777599194843,
+        "tp": 136,
+        "fp": 7,
+        "fn": 1,
+        "tn": 733,
+        "n_spam": 137,
+        "n_ham": 740,
+        "fpr": 0.00945945945945946,
+        "recall": 0.9927007299270073,
+        "precision": 0.951048951048951
+      }
+    },
+    {
+      "held_out": "phishing_email.csv",
+      "train_rows": 57619,
+      "n_ham": 11611,
+      "n_spam": 12833,
+      "dropped_dupes": 115,
+      "roc_auc": 0.9997230207897223,
+      "thresholds": {
+        "spam": 0.9588643022885504,
+        "suspicious": 0.5376687774259946
+      },
+      "spam": {
+        "threshold": 0.9588643022885504,
+        "tp": 11706,
+        "fp": 4,
+        "fn": 1127,
+        "tn": 11607,
+        "n_spam": 12833,
+        "n_ham": 11611,
+        "fpr": 0.0003445009043148738,
+        "recall": 0.9121795371308346,
+        "precision": 0.9996584116140051
+      },
+      "suspicious": {
+        "threshold": 0.5376687774259946,
+        "tp": 12809,
+        "fp": 175,
+        "fn": 24,
+        "tn": 11436,
+        "n_spam": 12833,
+        "n_ham": 11611,
+        "fpr": 0.01507191456377573,
+        "recall": 0.9981298215538066,
+        "precision": 0.9865218730745533
+      }
+    }
+  ],
+  "latency": {
+    "calls": 500,
+    "p50_ms": 3.3096499973908067,
+    "p99_ms": 16.90773605601856,
+    "mean_ms": 4.350546800997108
+  },
+  "artifact_size_mb": 8.259201,
+  "elapsed_seconds": 2342.3215053081512
+}
