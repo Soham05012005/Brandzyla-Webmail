@@ -30,7 +30,10 @@ export function useMailbox(email: string) {
     return () => window.removeEventListener("storage", sync);
   }, [key]);
 
-  function change(update: (mailbox: Mailbox) => Mailbox, { requirePersistence = false } = {}): boolean {
+  function change(update: (mailbox: Mailbox) => Mailbox, { requirePersistence = false, onFailure }: {
+    requirePersistence?: boolean;
+    onFailure?: (notice: string) => void;
+  } = {}): boolean {
     const previous = live.current;
     const mailbox = update(previous.mailbox);
     if (mailbox === previous.mailbox && !previous.dirty) return previous.writable && previous.raw !== undefined;
@@ -43,7 +46,10 @@ export function useMailbox(email: string) {
       const conflict = error instanceof Error && error.message.startsWith("The saved mailbox changed");
       next.notice = conflict ? error.message : "Could not save mailbox changes. They are still open in this tab. Try saving again.";
     }
-    if (requirePersistence && next.dirty) return false;
+    if (requirePersistence && next.dirty) {
+      onFailure?.(next.notice);
+      return false;
+    }
 
     live.current = next;
     setSnapshot(next);

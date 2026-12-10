@@ -1,7 +1,7 @@
 import { demoLabels, demoMessages } from "../mock-data";
 import { mailboxVersion, parseMailbox, type Mailbox } from "./mailbox-schema";
 
-export const initialMailbox: Mailbox = { version: mailboxVersion, messages: demoMessages, labels: demoLabels };
+export const initialMailbox: Mailbox = { version: mailboxVersion, messages: demoMessages, labels: demoLabels, folders: [] };
 
 export type MailboxSnapshot = {
   mailbox: Mailbox;

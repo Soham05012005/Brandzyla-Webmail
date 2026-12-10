@@ -5,10 +5,12 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import type { ComposeControls, ComposeMode, SaveResult } from "@/components/mail/ComposeWindow";
 import { EmailList } from "@/components/mail/EmailList";
 import { EmailReader } from "@/components/mail/EmailReader";
+import { FolderDialog, type FolderDialogMode } from "@/components/mail/FolderDialog";
 import { LabelDialog } from "@/components/mail/LabelDialog";
 import { Icon } from "@/components/ui/Icon";
 import { contactsRecord } from "@/features/contacts/storage";
 import { composedMessage, draftSeed, meaningful, newMailId, recipients } from "@/features/mail/drafts";
+import { applyFolderOperation, canFileMessage, type FolderOperation } from "@/features/mail/folders";
 import { demoAccount } from "@/features/mail/mock-data";
 import { loadMailbox, mailboxStorageKey } from "@/features/mail/storage/mailbox-storage";
 import { mailFolders, type ComposeContent, type ComposeSeed, type MailLabel, type MailView, type Message, type MessageAction, type MessageFolder } from "@/features/mail/types";
@@ -31,13 +33,15 @@ type MailStatus = { text: string; tone: "success" | "info" | "warning" };
 
 function belongsToView(message: Message, view: MailView) {
   const folder = message.archived ? "Archive" : message.folder;
+  const customId = canFileMessage(message) ? message.customFolderId : undefined;
   if (view.kind === "folder") {
     return view.name === "Starred"
       ? message.starred && folder !== "Trash" && folder !== "Spam"
-      : folder === view.name;
+      : !customId && folder === view.name;
   }
   if (folder === "Trash" || folder === "Spam") return false;
-  return view.kind === "collection" ? message.collection === view.name : message.labels.includes(view.id);
+  if (view.kind === "custom") return customId === view.id;
+  return view.kind === "collection" ? !customId && message.collection === view.name : message.labels.includes(view.id);
 }
 
 function matchesFilter(message: Message, filter: EmailFilter) {
@@ -66,7 +70,7 @@ function draftRevision(message: Message | undefined): string | undefined {
 }
 
 export function MailLayout({ email, onLogout }: { email: string; onLogout: () => Promise<void> }) {
-  const { mailbox: { messages, labels }, change, live, notice, dirty } = useMailbox(email);
+  const { mailbox: { messages, labels, folders }, change, live, notice, dirty } = useMailbox(email);
   const { value: preferences } = useLocalRecord(preferencesRecord(email));
   const { value: contacts } = useLocalRecord(contactsRecord(email));
   const { filter: defaultFilter, dateFormat, timeFormat } = preferences;
@@ -82,6 +86,7 @@ export function MailLayout({ email, onLogout }: { email: string; onLogout: () =>
   } | null>(null);
   const [composeMode, setComposeMode] = useState(initialComposeMode);
   const [labelDialog, setLabelDialog] = useState<{ messageId: string | null } | null>(null);
+  const [folderDialog, setFolderDialog] = useState<FolderDialogMode | null>(null);
   const [status, setStatus] = useState<MailStatus | null>(null);
 
   const searchRef = useRef<HTMLInputElement>(null);
@@ -90,6 +95,7 @@ export function MailLayout({ email, onLogout }: { email: string; onLogout: () =>
   const readerHeading = useRef<HTMLHeadingElement>(null);
   const composeOrigin = useRef<HTMLButtonElement | null>(null);
   const labelOrigin = useRef<HTMLButtonElement | null>(null);
+  const folderOrigin = useRef<HTMLButtonElement | null>(null);
   const focusDrawerCompose = useRef(false);
   const composeControls = useRef<ComposeControls>(null);
   const expectedDraft = useRef<string | undefined>(undefined);
@@ -97,9 +103,27 @@ export function MailLayout({ email, onLogout }: { email: string; onLogout: () =>
   const listScrollRef = useRef<HTMLDivElement>(null);
   const selectionOrigin = useRef<HTMLButtonElement | null>(null);
 
+  const activeCustomFolder = view.kind === "custom" ? folders.find(({ id }) => id === view.id) : undefined;
+  if (view.kind === "custom" && !activeCustomFolder) {
+    setView({ kind: "folder", name: "Inbox" });
+    setSelectedId(null);
+    setFilter(null);
+    setQuery("");
+    setOpenedSearchResults([]);
+  }
   const counts = useMemo(() => Object.fromEntries(mailFolders.map((name) => [
     name, messages.filter((message) => belongsToView(message, { kind: "folder", name }) && (name !== "Inbox" || message.unread)).length,
   ])), [messages]);
+  const folderCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const message of messages) {
+      if (message.customFolderId && canFileMessage(message)) {
+        const id = message.customFolderId;
+        counts.set(id, (counts.get(id) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [messages]);
   const { scopedMessages, unread } = useMemo(() => {
     const scopedMessages = messages.filter((message) => belongsToView(message, view));
     return { scopedMessages, unread: scopedMessages.filter((message) => message.unread).length };
@@ -115,7 +139,8 @@ export function MailLayout({ email, onLogout }: { email: string; onLogout: () =>
   // Clear selection when search or a mailbox update removes the selected message.
   if (selectedId && !selected) setSelectedId(null);
   const panels = usePanelLayout(email, collapsed, Boolean(selected));
-  const title = view.kind === "label" ? labels.find((label) => label.id === view.id)?.name ?? "Label" : view.name;
+  const title = view.kind === "label" ? labels.find((label) => label.id === view.id)?.name ?? "Label"
+    : view.kind === "custom" ? activeCustomFolder?.name ?? "Inbox" : view.name;
   const labelMessage = labelDialog?.messageId ? messages.find((message) => message.id === labelDialog.messageId) : undefined;
   const listOnly = !selected;
   const formatDate = useMemo(() => createMailDateFormatter(dateFormat, timeFormat), [dateFormat, timeFormat]);
@@ -123,11 +148,20 @@ export function MailLayout({ email, onLogout }: { email: string; onLogout: () =>
   useEffect(() => {
     const mobile = window.matchMedia(mobileBreakpoint);
     const closeOnDesktop = (event: MediaQueryListEvent) => {
-      if (!event.matches) setDrawerOpen(false);
+      if (event.matches || !drawerOpen) return;
+      const focused = document.activeElement;
+      setDrawerOpen(false);
+      if (focused === document.body || focused?.classList.contains("sidebar-dismiss")) {
+        requestAnimationFrame(() => {
+          if (!mobile.matches && (document.activeElement === document.body || document.activeElement === focused)) {
+            composeButton.current?.focus({ preventScroll: true });
+          }
+        });
+      }
     };
     mobile.addEventListener("change", closeOnDesktop);
     return () => mobile.removeEventListener("change", closeOnDesktop);
-  }, []);
+  }, [drawerOpen]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -433,6 +467,43 @@ export function MailLayout({ email, onLogout }: { email: string; onLogout: () =>
     requestAnimationFrame(() => labelOrigin.current?.focus());
   }
 
+  function openFolderDialog(mode: FolderDialogMode, trigger: HTMLButtonElement) {
+    folderOrigin.current = trigger;
+    setFolderDialog(mode);
+  }
+
+  function closeFolderDialog(operation?: FolderOperation) {
+    setFolderDialog(null);
+    if (operation?.kind === "move") {
+      backToList();
+      return;
+    }
+    const origin = folderOrigin.current;
+    requestAnimationFrame(() => {
+      origin?.focus();
+      if (document.activeElement === origin) return;
+      const drawerClosed = window.matchMedia(mobileBreakpoint).matches && !drawerOpen;
+      (drawerClosed ? menuButton.current : document.getElementById("create-folder"))?.focus();
+    });
+  }
+
+  function submitFolderOperation(operation: FolderOperation) {
+    const next = applyFolderOperation(live.current.mailbox, operation);
+    if (typeof next === "string") return { message: next };
+    let issue = "";
+    const saved = change(() => next, { requirePersistence: true, onFailure: (notice) => { issue = notice; } });
+    if (!saved) {
+      if (issue.startsWith("The saved mailbox changed")) {
+        return { message: "Another tab changed the mailbox. Retry saving after it syncs, or reopen the mailbox and try again.", retryable: true };
+      }
+      return { message: live.current.writable ? "Couldn’t save folder changes to browser storage. Free some space or check storage permissions and try again."
+        : issue, retryable: true };
+    }
+    showStatus(operation.kind === "create" ? "Folder created." : operation.kind === "rename" ? "Folder renamed."
+      : operation.kind === "delete" ? "Folder deleted. Its emails were kept." : "Email moved.");
+    return null;
+  }
+
   function retryMailboxSave() {
     return change((current) => current);
   }
@@ -459,10 +530,12 @@ export function MailLayout({ email, onLogout }: { email: string; onLogout: () =>
     <div className="mail-layout" data-collapsed={collapsed} data-density={preferences.density}
       data-previews={preferences.preview} data-resizing={panels.dragging}
       style={{ "--workspace-sidebar": `${panels.sidebar}px`, "--workspace-list": `${panels.list}px` } as CSSProperties}>
-      <Sidebar view={view} labels={labels} composeRef={composeButton} collapsed={collapsed}
+      <Sidebar view={view} labels={labels} folders={folders} folderCounts={folderCounts} composeRef={composeButton} collapsed={collapsed}
         drawerOpen={drawerOpen} counts={counts}
         onToggle={() => setCollapsed(!collapsed)} onCloseDrawer={closeDrawer}
         onNavigate={navigate} onCompose={openCompose} onWorkspaceNavigate={canLeaveMailbox}
+        onCreateFolder={(trigger) => openFolderDialog({ kind: "create", id: newMailId("folder") }, trigger)}
+        onManageFolder={(folder, trigger) => openFolderDialog({ kind: "rename", folder }, trigger)}
         onAddLabel={(trigger) => {
           labelOrigin.current = trigger;
           setLabelDialog({ messageId: null });
@@ -504,12 +577,14 @@ export function MailLayout({ email, onLogout }: { email: string; onLogout: () =>
             }} onSelect={selectMessage} onStar={toggleStar} />
           {!listOnly && <PanelDivider {...panels.divider("list")} />}
           {selected && <EmailReader message={selected} labels={labels} headingRef={readerHeading}
-            formatDate={formatDate} scheduled={scheduleActions} onBack={backToList} onStar={toggleStar} onAction={onAction} />}
+            formatDate={formatDate} scheduled={scheduleActions} onBack={backToList} onStar={toggleStar} onAction={onAction}
+            onMove={folders.length > 0 && canFileMessage(selected)
+              ? (trigger) => openFolderDialog({ kind: "move", message: selected }, trigger) : undefined} />}
         </main>
         {compose && <ComposeWindow key={compose.id} seed={compose.seed} existing={compose.existing}
           initialSaveResult={compose.initialSaveResult} controlsRef={composeControls}
           mode={composeMode} from={email} contacts={contacts} signatureOnly={Boolean(compose.signatureOnly)}
-          mobileBreakpoint={mobileBreakpoint} labelDialogOpen={Boolean(labelDialog)}
+          mobileBreakpoint={mobileBreakpoint} otherDialogOpen={Boolean(labelDialog || folderDialog)}
           onMode={setComposeMode} onClose={closeCompose} onSave={saveDraft} onSend={sendDraft} onDiscard={discardDraft}
           onSaveCopy={saveDraftCopy} />}
       </div>
@@ -524,6 +599,8 @@ export function MailLayout({ email, onLogout }: { email: string; onLogout: () =>
             }));
           }} />
       )}
+      {folderDialog && <FolderDialog mode={folderDialog} folders={folders}
+        onClose={closeFolderDialog} onSubmit={submitFolderOperation} />}
       <div className="mail-status" role="status" data-tone={status?.tone} hidden={!status}>
         {status?.tone === "success" && <Icon name="check" size={17} />}
         {status?.tone === "warning" && <Icon name="spam" size={17} />}

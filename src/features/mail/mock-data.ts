@@ -2,8 +2,6 @@ import type { MailLabel, Message } from "./types";
 
 export const demoAccount = { name: "Olivia Foster", email: "olivia@example.com", initials: "OF" };
 
-export const collections = ["Personal", "Work", "Projects"];
-
 export const demoLabels: MailLabel[] = [
   { id: "studio", name: "Studio", color: "navy" },
   { id: "workshop", name: "Workshop", color: "blue" },

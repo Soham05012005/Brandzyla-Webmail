@@ -11,10 +11,13 @@ export const mailFolders = [
 
 export type MailFolder = (typeof mailFolders)[number];
 export type MessageFolder = Exclude<MailFolder, "Starred" | "Archive">;
+export const mailCollections = ["Personal", "Work", "Projects"] as const;
+export type CustomFolder = { id: string; name: string };
 export type FileReference = { id: string; name: string; type: string; size: number };
 export type MailView =
   | { kind: "folder"; name: MailFolder }
   | { kind: "collection"; name: string }
+  | { kind: "custom"; id: string }
   | { kind: "label"; id: string };
 
 export type MailLabel = {
@@ -42,6 +45,7 @@ export type Message = {
   archived?: boolean;
   restoreHistory?: { folder: MessageFolder; archived: boolean }[];
   collection?: string;
+  customFolderId?: string;
   labels: string[];
   unread?: boolean;
   starred?: boolean;
