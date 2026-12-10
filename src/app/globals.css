@@ -247,7 +247,10 @@ select option { background: var(--elevated); color: var(--ink); }
 }
 
 .sidebar-section-toolbar { display: flex; align-items: center; justify-content: space-between; }
-.add-label-button { width: 27px; height: 26px; }
+.add-label-button, .add-folder-button { width: 27px; height: 26px; }
+.folder-nav-row { display: flex; align-items: center; gap: 2px; }
+.folder-nav-row .nav-item { flex: 1 1 auto; min-width: 0; }
+.folder-manage-button { flex: 0 0 auto; width: 30px; height: 34px; }
 .label-icon { display: inline-grid; width: 17px; flex: 0 0 auto; place-items: center; color: var(--label-ink); }
 .label-icon svg { fill: var(--label-bg); }
 
@@ -620,7 +623,7 @@ select option { background: var(--elevated); color: var(--ink); }
 .reader-attachment strong, .reader-attachment small { display: block; line-height: 1.4; }
 .reader-attachment strong { font-size: 12px; }
 .reader-attachment small { color: var(--muted); font-size: 11px; }
-.reader-reply-actions { display: flex; gap: 8px; margin-top: 23px; }
+.reader-reply-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 23px; }
 
 /* Composer and dialogs */
 .compose-window {
@@ -720,6 +723,17 @@ select option { background: var(--elevated); color: var(--ink); }
 .label-color input { position: absolute; inset: 0; appearance: none; border-radius: inherit; cursor: pointer; }
 .label-color svg { pointer-events: none; }
 .label-dialog .primary-button { margin-top: 12px; }
+.folder-dialog form > select {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--input);
+}
+.folder-dialog form > .folder-delete-description { color: var(--body-ink); font-size: 13px; overflow-wrap: anywhere; }
+.folder-dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.folder-dialog-actions .primary-button { margin-top: 0; }
+.folder-delete-button { color: var(--danger-text); border-color: var(--danger-border); }
 .label-picker { display: grid; gap: 4px; }
 .label-picker label { display: flex; align-items: center; gap: 9px; padding: 6px 5px; border-radius: 5px; cursor: pointer; }
 .label-picker label:hover { background: var(--tint); }
@@ -752,6 +766,7 @@ select option { background: var(--elevated); color: var(--ink); }
 @media (min-width: 768px) {
   .mail-layout[data-collapsed="true"] { --sidebar-width: 65px; }
   .mail-layout[data-collapsed="true"] :is(.brand-mark, .brand-name, .nav-count, .sidebar-section-heading) { display: none; }
+  .mail-layout[data-collapsed="true"] .folder-manage-button { display: none; }
   .mail-layout[data-collapsed="true"] .sidebar-text { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
   .mail-layout[data-collapsed="true"] :is(.sidebar-brand, .sidebar-section-toolbar, .sidebar-footer) { justify-content: center; padding-right: 0; padding-left: 0; }
   .mail-layout[data-collapsed="true"] .sidebar-scroll { padding-right: 9px; padding-left: 9px; }

@@ -1,8 +1,7 @@
 import Link from "next/link";
 import type { Ref } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { collections } from "@/features/mail/mock-data";
-import { mailFolders, type MailFolder, type MailLabel, type MailView } from "@/features/mail/types";
+import { mailCollections, mailFolders, type CustomFolder, type MailFolder, type MailLabel, type MailView } from "@/features/mail/types";
 
 const folderIcons: Record<MailFolder, IconName> = {
   Inbox: "inbox",
@@ -18,6 +17,8 @@ const folderIcons: Record<MailFolder, IconName> = {
 type Props = {
   view: MailView;
   labels: MailLabel[];
+  folders: CustomFolder[];
+  folderCounts: ReadonlyMap<string, number>;
   counts: Partial<Record<MailFolder, number>>;
   collapsed: boolean;
   drawerOpen: boolean;
@@ -27,12 +28,14 @@ type Props = {
   onNavigate: (view: MailView) => void;
   onCompose: (trigger: HTMLButtonElement) => void;
   onAddLabel: (trigger: HTMLButtonElement) => void;
+  onCreateFolder: (trigger: HTMLButtonElement) => void;
+  onManageFolder: (folder: CustomFolder, trigger: HTMLButtonElement) => void;
   onWorkspaceNavigate: () => boolean;
 };
 
 export function Sidebar({
-  view, labels, counts, collapsed, drawerOpen, composeRef,
-  onToggle, onCloseDrawer, onNavigate, onCompose, onAddLabel, onWorkspaceNavigate,
+  view, labels, folders, folderCounts, counts, collapsed, drawerOpen, composeRef,
+  onToggle, onCloseDrawer, onNavigate, onCompose, onAddLabel, onWorkspaceNavigate, onCreateFolder, onManageFolder,
 }: Props) {
   return (
     <aside id="mail-navigation" className="mail-sidebar" data-open={drawerOpen}
@@ -83,8 +86,14 @@ export function Sidebar({
         </nav>
 
         <nav className="sidebar-group" aria-labelledby="folders-heading">
-          <h2 id="folders-heading" className="sidebar-section-heading">Folders</h2>
-          {collections.map((name) => {
+          <div className="sidebar-section-toolbar">
+            <h2 id="folders-heading" className="sidebar-section-heading">Folders</h2>
+            <button id="create-folder" type="button" className="icon-button add-folder-button"
+              aria-label="Create folder" title="Create folder" onClick={(event) => onCreateFolder(event.currentTarget)}>
+              <Icon name="plus" size={15} />
+            </button>
+          </div>
+          {mailCollections.map((name) => {
             const active = view.kind === "collection" && view.name === name;
             return (
               <button key={name} type="button" className="nav-item" data-active={active}
@@ -92,6 +101,23 @@ export function Sidebar({
                 onClick={() => onNavigate({ kind: "collection", name })}>
                 <Icon name="folder" size={17} /><span className="sidebar-text">{name}</span>
               </button>
+            );
+          })}
+          {folders.map((folder) => {
+            const active = view.kind === "custom" && view.id === folder.id;
+            const count = folderCounts.get(folder.id) ?? 0;
+            return (
+              <div key={folder.id} className="folder-nav-row">
+                <button type="button" className="nav-item" data-active={active} aria-current={active ? "page" : undefined}
+                  title={folder.name} onClick={() => onNavigate({ kind: "custom", id: folder.id })}>
+                  <Icon name="folder" size={17} /><span className="sidebar-text">{folder.name}</span>
+                  <span className="nav-count" aria-label={`${count} ${count === 1 ? "message" : "messages"}`}>{count}</span>
+                </button>
+                <button type="button" className="icon-button folder-manage-button" aria-label={`Manage folder ${folder.name}`}
+                  title={`Manage folder ${folder.name}`} onClick={(event) => onManageFolder(folder, event.currentTarget)}>
+                  <Icon name="more" size={16} />
+                </button>
+              </div>
             );
           })}
         </nav>

@@ -1,11 +1,13 @@
-import { mailFolders, type FileReference, type MailLabel, type Message } from "../types";
+import { folderNameKey, maxFolderNameLength, reservedFolderNames } from "../folders";
+import { mailFolders, type CustomFolder, type FileReference, type MailLabel, type Message } from "../types";
 
-export const mailboxVersion = 1;
+export const mailboxVersion = 2;
 
 export type Mailbox = {
   version: typeof mailboxVersion;
   messages: Message[];
   labels: MailLabel[];
+  folders: CustomFolder[];
 };
 
 type RecordValue = Record<string, unknown>;
@@ -71,18 +73,39 @@ function unique<T extends { id: string }>(items: T[]): T[] {
 }
 
 export function parseMailbox(value: unknown): { mailbox: Mailbox; repaired: boolean } | null {
-  if (!record(value) || value.version !== mailboxVersion || !Array.isArray(value.messages) || !Array.isArray(value.labels)) return null;
+  if (!record(value) || (value.version !== 1 && value.version !== mailboxVersion) ||
+    !Array.isArray(value.messages) || !Array.isArray(value.labels)) return null;
 
   const labels = unique(value.labels.filter(label));
   const labelIds = new Set(labels.map(({ id }) => id));
   const valid = unique(value.messages.filter(message));
   let repaired = labels.length !== value.labels.length || valid.length !== value.messages.length;
+  const customFolders: CustomFolder[] = [];
+  const customIds = new Set<string>();
+  const names = new Set(reservedFolderNames);
+  if (value.version === mailboxVersion) {
+    if (!Array.isArray(value.folders)) repaired = true;
+    else for (const entry of value.folders) {
+      if (!record(entry) || typeof entry.id !== "string" || !entry.id.trim() || customIds.has(entry.id) ||
+        typeof entry.name !== "string" || !entry.name.trim() || entry.name.trim().length > maxFolderNameLength ||
+        names.has(folderNameKey(entry.name))) {
+        repaired = true;
+        continue;
+      }
+      customFolders.push({ id: entry.id, name: entry.name.trim() });
+      customIds.add(entry.id);
+      names.add(folderNameKey(entry.name));
+    }
+  }
   const messages = valid.map((entry) => {
     const assignments = [...new Set(entry.labels.filter((id) => labelIds.has(id)))];
     const files = entry.files && unique(entry.files);
-    if (assignments.length === entry.labels.length && files?.length === entry.files?.length) return entry;
+    const customFolderId = typeof entry.customFolderId === "string" && customIds.has(entry.customFolderId)
+      ? entry.customFolderId : undefined;
+    if (assignments.length === entry.labels.length && files?.length === entry.files?.length &&
+      customFolderId === entry.customFolderId) return entry;
     repaired = true;
-    return { ...entry, labels: assignments, files };
+    return { ...entry, labels: assignments, files, customFolderId };
   });
-  return { mailbox: { version: mailboxVersion, messages, labels }, repaired };
+  return { mailbox: { version: mailboxVersion, messages, labels, folders: customFolders }, repaired };
 }

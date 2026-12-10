@@ -36,7 +36,7 @@ function RecipeCard() {
   );
 }
 
-export function EmailReader({ message, labels, headingRef, formatDate, scheduled, onBack, onStar, onAction }: {
+export function EmailReader({ message, labels, headingRef, formatDate, scheduled, onBack, onStar, onAction, onMove }: {
   message: Message;
   labels: MailLabel[];
   headingRef: Ref<HTMLHeadingElement>;
@@ -45,6 +45,7 @@ export function EmailReader({ message, labels, headingRef, formatDate, scheduled
   onBack: () => void;
   onStar: (id: string) => void;
   onAction: (action: MessageAction, trigger: HTMLButtonElement) => void;
+  onMove?: (trigger: HTMLButtonElement) => void;
 }) {
   return (
     <article className="reader-panel" aria-labelledby="message-title" key={message.id}>
@@ -103,6 +104,9 @@ export function EmailReader({ message, labels, headingRef, formatDate, scheduled
           <button type="button" className="secondary-button" onClick={(event) => onAction("Forward", event.currentTarget)}>
             <Icon name="forward" size={17} /> Forward
           </button>
+          {onMove && <button type="button" className="secondary-button" onClick={(event) => onMove(event.currentTarget)}>
+            <Icon name="folder" size={17} /> Move to folder
+          </button>}
         </div>
       </div>
     </article>

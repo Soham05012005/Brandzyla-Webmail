@@ -22,7 +22,7 @@ const formatting = [
 ] satisfies { icon: IconName; label: string; command: string }[];
 
 export function ComposeWindow({
-  seed, existing, initialSaveResult, mode, from, contacts, signatureOnly, mobileBreakpoint, labelDialogOpen, controlsRef, onMode, onClose,
+  seed, existing, initialSaveResult, mode, from, contacts, signatureOnly, mobileBreakpoint, otherDialogOpen, controlsRef, onMode, onClose,
   onSave, onSend, onDiscard, onSaveCopy,
 }: {
   seed: ComposeSeed;
@@ -33,7 +33,7 @@ export function ComposeWindow({
   contacts: Contact[];
   signatureOnly: boolean;
   mobileBreakpoint: string;
-  labelDialogOpen: boolean;
+  otherDialogOpen: boolean;
   controlsRef: Ref<ComposeControls>;
   onMode: (mode: ComposeMode) => void;
   onClose: () => void;
@@ -262,7 +262,7 @@ export function ComposeWindow({
 
   useEffect(() => {
     const element = dialog.current;
-    if (!element || labelDialogOpen) return;
+    if (!element || otherDialogOpen) return;
     const mobile = window.matchMedia(mobileBreakpoint);
 
     const syncPresentation = () => {
@@ -288,7 +288,7 @@ export function ComposeWindow({
     syncPresentation();
     mobile.addEventListener("change", syncPresentation);
     return () => mobile.removeEventListener("change", syncPresentation);
-  }, [minimized, mobileBreakpoint, labelDialogOpen]);
+  }, [minimized, mobileBreakpoint, otherDialogOpen]);
 
   useEffect(() => {
     const element = dialog.current;
