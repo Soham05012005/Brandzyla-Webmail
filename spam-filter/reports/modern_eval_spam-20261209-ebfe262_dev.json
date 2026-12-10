@@ -1,0 +1,6435 @@
+{
+ "model_version": "spam-20261209-ebfe262",
+ "split": "dev",
+ "thresholds": {
+  "spam": 0.8935345556482833,
+  "suspicious": 0.34159692369613576
+ },
+ "short_message_policy": null,
+ "summary": {
+  "overall": {
+   "n": 604,
+   "n_ham": 143,
+   "n_spam": 461,
+   "ham_spam_tier_fp_rate": 0.25874125874125875,
+   "ham_banner_rate": 0.6153846153846154,
+   "ham_spam_tier_fp": 37,
+   "ham_banner": 88,
+   "spam_spam_tier": 169,
+   "spam_flag": 290,
+   "spam_recall_spam_tier": 0.3665943600867679,
+   "spam_recall_any_flag": 0.6290672451193059
+  },
+  "by_origin": {
+   "real": {
+    "n": 414,
+    "n_ham": 31,
+    "n_spam": 383,
+    "ham_spam_tier_fp_rate": 0.2903225806451613,
+    "ham_banner_rate": 0.7419354838709677,
+    "ham_spam_tier_fp": 9,
+    "ham_banner": 23,
+    "spam_spam_tier": 106,
+    "spam_flag": 217,
+    "spam_recall_spam_tier": 0.27676240208877284,
+    "spam_recall_any_flag": 0.566579634464752
+   },
+   "synthetic": {
+    "n": 190,
+    "n_ham": 112,
+    "n_spam": 78,
+    "ham_spam_tier_fp_rate": 0.25,
+    "ham_banner_rate": 0.5803571428571429,
+    "ham_spam_tier_fp": 28,
+    "ham_banner": 65,
+    "spam_spam_tier": 63,
+    "spam_flag": 73,
+    "spam_recall_spam_tier": 0.8076923076923077,
+    "spam_recall_any_flag": 0.9358974358974359
+   }
+  },
+  "by_category": {
+   "account_security": {
+    "n": 15,
+    "n_ham": 15,
+    "n_spam": 0,
+    "ham_spam_tier_fp_rate": 0.4666666666666667,
+    "ham_banner_rate": 1.0,
+    "ham_spam_tier_fp": 7,
+    "ham_banner": 15
+   },
+   "advance_fee_lottery": {
+    "n": 8,
+    "n_ham": 0,
+    "n_spam": 8,
+    "spam_spam_tier": 8,
+    "spam_flag": 8,
+    "spam_recall_spam_tier": 1.0,
+    "spam_recall_any_flag": 1.0
+   },
+   "bec_invoice": {
+    "n": 10,
+    "n_ham": 0,
+    "n_spam": 10,
+    "spam_spam_tier": 4,
+    "spam_flag": 6,
+    "spam_recall_spam_tier": 0.4,
+    "spam_recall_any_flag": 0.6
+   },
+   "credential_phishing": {
+    "n": 15,
+    "n_ham": 0,
+    "n_spam": 15,
+    "spam_spam_tier": 12,
+    "spam_flag": 15,
+    "spam_recall_spam_tier": 0.8,
+    "spam_recall_any_flag": 1.0
+   },
+   "extortion_techsupport": {
+    "n": 8,
+    "n_ham": 0,
+    "n_spam": 8,
+    "spam_spam_tier": 7,
+    "spam_flag": 8,
+    "spam_recall_spam_tier": 0.875,
+    "spam_recall_any_flag": 1.0
+   },
+   "finance_travel": {
+    "n": 15,
+    "n_ham": 15,
+    "n_spam": 0,
+    "ham_spam_tier_fp_rate": 0.6,
+    "ham_banner_rate": 0.7333333333333333,
+    "ham_spam_tier_fp": 9,
+    "ham_banner": 11
+   },
+   "intern_phishing": {
+    "n": 89,
+    "n_ham": 0,
+    "n_spam": 89,
+    "spam_spam_tier": 67,
+    "spam_flag": 87,
+    "spam_recall_spam_tier": 0.7528089887640449,
+    "spam_recall_any_flag": 0.9775280898876404
+   },
+   "intern_spam": {
+    "n": 294,
+    "n_ham": 0,
+    "n_spam": 294,
+    "spam_spam_tier": 39,
+    "spam_flag": 130,
+    "spam_recall_spam_tier": 0.1326530612244898,
+    "spam_recall_any_flag": 0.4421768707482993
+   },
+   "intern_valid": {
+    "n": 31,
+    "n_ham": 31,
+    "n_spam": 0,
+    "ham_spam_tier_fp_rate": 0.2903225806451613,
+    "ham_banner_rate": 0.7419354838709677,
+    "ham_spam_tier_fp": 9,
+    "ham_banner": 23
+   },
+   "job_task_scam": {
+    "n": 8,
+    "n_ham": 0,
+    "n_spam": 8,
+    "spam_spam_tier": 6,
+    "spam_flag": 8,
+    "spam_recall_spam_tier": 0.75,
+    "spam_recall_any_flag": 1.0
+   },
+   "kyc_tax_loan_india": {
+    "n": 8,
+    "n_ham": 0,
+    "n_spam": 8,
+    "spam_spam_tier": 8,
+    "spam_flag": 8,
+    "spam_recall_spam_tier": 1.0,
+    "spam_recall_any_flag": 1.0
+   },
+   "marketing_legit": {
+    "n": 15,
+    "n_ham": 15,
+    "n_spam": 0,
+    "ham_spam_tier_fp_rate": 0.13333333333333333,
+    "ham_banner_rate": 0.4,
+    "ham_spam_tier_fp": 2,
+    "ham_banner": 6
+   },
+   "notifications": {
+    "n": 18,
+    "n_ham": 18,
+    "n_spam": 0,
+    "ham_spam_tier_fp_rate": 0.05555555555555555,
+    "ham_banner_rate": 0.3888888888888889,
+    "ham_spam_tier_fp": 1,
+    "ham_banner": 7
+   },
+   "other": {
+    "n": 8,
+    "n_ham": 8,
+    "n_spam": 0,
+    "ham_spam_tier_fp_rate": 0.0,
+    "ham_banner_rate": 0.25,
+    "ham_spam_tier_fp": 0,
+    "ham_banner": 2
+   },
+   "personal": {
+    "n": 20,
+    "n_ham": 20,
+    "n_spam": 0,
+    "ham_spam_tier_fp_rate": 0.2,
+    "ham_banner_rate": 0.55,
+    "ham_spam_tier_fp": 4,
+    "ham_banner": 11
+   },
+   "promo_junk": {
+    "n": 8,
+    "n_ham": 0,
+    "n_spam": 8,
+    "spam_spam_tier": 7,
+    "spam_flag": 8,
+    "spam_recall_spam_tier": 0.875,
+    "spam_recall_any_flag": 1.0
+   },
+   "scam_investment_crypto": {
+    "n": 8,
+    "n_ham": 0,
+    "n_spam": 8,
+    "spam_spam_tier": 6,
+    "spam_flag": 7,
+    "spam_recall_spam_tier": 0.75,
+    "spam_recall_any_flag": 0.875
+   },
+   "short_spam": {
+    "n": 5,
+    "n_ham": 0,
+    "n_spam": 5,
+    "spam_spam_tier": 5,
+    "spam_flag": 5,
+    "spam_recall_spam_tier": 1.0,
+    "spam_recall_any_flag": 1.0
+   },
+   "transactional": {
+    "n": 18,
+    "n_ham": 18,
+    "n_spam": 0,
+    "ham_spam_tier_fp_rate": 0.2777777777777778,
+    "ham_banner_rate": 0.7777777777777778,
+    "ham_spam_tier_fp": 5,
+    "ham_banner": 14
+   },
+   "work": {
+    "n": 18,
+    "n_ham": 18,
+    "n_spam": 0,
+    "ham_spam_tier_fp_rate": 0.1111111111111111,
+    "ham_banner_rate": 0.2777777777777778,
+    "ham_spam_tier_fp": 2,
+    "ham_banner": 5
+   }
+  },
+  "graymail": {
+   "n": 15,
+   "n_ham": 15,
+   "n_spam": 0,
+   "ham_spam_tier_fp_rate": 0.13333333333333333,
+   "ham_banner_rate": 0.4,
+   "ham_spam_tier_fp": 2,
+   "ham_banner": 6
+  }
+ },
+ "rows": [
+  {
+   "id": "ham-0001",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.38864239252863897,
+   "decision": "suspicious",
+   "tokens": 66
+  },
+  {
+   "id": "ham-0003",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.549401668745541,
+   "decision": "suspicious",
+   "tokens": 89
+  },
+  {
+   "id": "ham-0005",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.1431211054959107,
+   "decision": "ham",
+   "tokens": 269
+  },
+  {
+   "id": "ham-0007",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.11197310880261474,
+   "decision": "ham",
+   "tokens": 50
+  },
+  {
+   "id": "ham-0009",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.6781685374964792,
+   "decision": "suspicious",
+   "tokens": 64
+  },
+  {
+   "id": "ham-0011",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9776181576798993,
+   "decision": "spam",
+   "tokens": 76
+  },
+  {
+   "id": "ham-0013",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.15939498215942974,
+   "decision": "ham",
+   "tokens": 47
+  },
+  {
+   "id": "ham-0015",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.6727398259433279,
+   "decision": "suspicious",
+   "tokens": 59
+  },
+  {
+   "id": "ham-0017",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.8775798847478262,
+   "decision": "suspicious",
+   "tokens": 68
+  },
+  {
+   "id": "ham-0019",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.994427221867286,
+   "decision": "spam",
+   "tokens": 32
+  },
+  {
+   "id": "ham-0021",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.47149421023292315,
+   "decision": "suspicious",
+   "tokens": 242
+  },
+  {
+   "id": "ham-0023",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.6063677575971599,
+   "decision": "suspicious",
+   "tokens": 84
+  },
+  {
+   "id": "ham-0025",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9813498971446649,
+   "decision": "spam",
+   "tokens": 51
+  },
+  {
+   "id": "ham-0027",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9708986430190906,
+   "decision": "spam",
+   "tokens": 57
+  },
+  {
+   "id": "ham-0029",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9101209146919313,
+   "decision": "spam",
+   "tokens": 32
+  },
+  {
+   "id": "ham-0031",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.3636358423484771,
+   "decision": "suspicious",
+   "tokens": 33
+  },
+  {
+   "id": "ham-0033",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.41555126113957225,
+   "decision": "suspicious",
+   "tokens": 232
+  },
+  {
+   "id": "ham-0035",
+   "label": 0,
+   "category": "transactional",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.27303140836550066,
+   "decision": "ham",
+   "tokens": 254
+  },
+  {
+   "id": "ham-0036",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.48199352993192135,
+   "decision": "suspicious",
+   "tokens": 57
+  },
+  {
+   "id": "ham-0038",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.8578693352402817,
+   "decision": "suspicious",
+   "tokens": 54
+  },
+  {
+   "id": "ham-0040",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9493977129304664,
+   "decision": "spam",
+   "tokens": 240
+  },
+  {
+   "id": "ham-0042",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.685954367780271,
+   "decision": "suspicious",
+   "tokens": 240
+  },
+  {
+   "id": "ham-0044",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.8158435495456096,
+   "decision": "suspicious",
+   "tokens": 24
+  },
+  {
+   "id": "ham-0046",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7040245347713264,
+   "decision": "suspicious",
+   "tokens": 84
+  },
+  {
+   "id": "ham-0048",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.736987638233254,
+   "decision": "suspicious",
+   "tokens": 43
+  },
+  {
+   "id": "ham-0050",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9952210443448378,
+   "decision": "spam",
+   "tokens": 38
+  },
+  {
+   "id": "ham-0052",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.6869447731667444,
+   "decision": "suspicious",
+   "tokens": 241
+  },
+  {
+   "id": "ham-0054",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9801835207130042,
+   "decision": "spam",
+   "tokens": 16
+  },
+  {
+   "id": "ham-0056",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.46483126497995086,
+   "decision": "suspicious",
+   "tokens": 27
+  },
+  {
+   "id": "ham-0058",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9279121999178771,
+   "decision": "spam",
+   "tokens": 59
+  },
+  {
+   "id": "ham-0060",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9491278647324101,
+   "decision": "spam",
+   "tokens": 97
+  },
+  {
+   "id": "ham-0062",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9208424234520237,
+   "decision": "spam",
+   "tokens": 29
+  },
+  {
+   "id": "ham-0064",
+   "label": 0,
+   "category": "account_security",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9992093297270811,
+   "decision": "spam",
+   "tokens": 44
+  },
+  {
+   "id": "ham-0066",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.05360716421745266,
+   "decision": "ham",
+   "tokens": 73
+  },
+  {
+   "id": "ham-0068",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.35659573724658833,
+   "decision": "suspicious",
+   "tokens": 57
+  },
+  {
+   "id": "ham-0070",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.0022385280249272916,
+   "decision": "ham",
+   "tokens": 221
+  },
+  {
+   "id": "ham-0072",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7583988926211793,
+   "decision": "suspicious",
+   "tokens": 15
+  },
+  {
+   "id": "ham-0074",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.11344712184844506,
+   "decision": "ham",
+   "tokens": 68
+  },
+  {
+   "id": "ham-0076",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.002416252035947095,
+   "decision": "ham",
+   "tokens": 242
+  },
+  {
+   "id": "ham-0078",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.5090336343811782,
+   "decision": "suspicious",
+   "tokens": 48
+  },
+  {
+   "id": "ham-0080",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.017843945085715403,
+   "decision": "ham",
+   "tokens": 39
+  },
+  {
+   "id": "ham-0082",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.5047381544333545,
+   "decision": "suspicious",
+   "tokens": 27
+  },
+  {
+   "id": "ham-0084",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.4413316371556883,
+   "decision": "suspicious",
+   "tokens": 67
+  },
+  {
+   "id": "ham-0086",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.032924345496651915,
+   "decision": "ham",
+   "tokens": 34
+  },
+  {
+   "id": "ham-0088",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.005223290503287317,
+   "decision": "ham",
+   "tokens": 215
+  },
+  {
+   "id": "ham-0090",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9975423482567124,
+   "decision": "spam",
+   "tokens": 39
+  },
+  {
+   "id": "ham-0092",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.08677606130988229,
+   "decision": "ham",
+   "tokens": 26
+  },
+  {
+   "id": "ham-0094",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7473690102001939,
+   "decision": "suspicious",
+   "tokens": 22
+  },
+  {
+   "id": "ham-0096",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.2166626271064178,
+   "decision": "ham",
+   "tokens": 52
+  },
+  {
+   "id": "ham-0098",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.015207386038897874,
+   "decision": "ham",
+   "tokens": 61
+  },
+  {
+   "id": "ham-0100",
+   "label": 0,
+   "category": "notifications",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.001556844244239922,
+   "decision": "ham",
+   "tokens": 270
+  },
+  {
+   "id": "ham-0101",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.18241710818547563,
+   "decision": "ham",
+   "tokens": 116
+  },
+  {
+   "id": "ham-0103",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.0017802176668785497,
+   "decision": "ham",
+   "tokens": 247
+  },
+  {
+   "id": "ham-0105",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.40913236830104127,
+   "decision": "suspicious",
+   "tokens": 77
+  },
+  {
+   "id": "ham-0107",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.007843773145838222,
+   "decision": "ham",
+   "tokens": 93
+  },
+  {
+   "id": "ham-0109",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.02062298774505793,
+   "decision": "ham",
+   "tokens": 301
+  },
+  {
+   "id": "ham-0111",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.018344777384140868,
+   "decision": "ham",
+   "tokens": 81
+  },
+  {
+   "id": "ham-0113",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.11231796885258616,
+   "decision": "ham",
+   "tokens": 126
+  },
+  {
+   "id": "ham-0115",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.3894409455565286,
+   "decision": "suspicious",
+   "tokens": 43
+  },
+  {
+   "id": "ham-0117",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.102866736439664,
+   "decision": "ham",
+   "tokens": 78
+  },
+  {
+   "id": "ham-0119",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9426827013591333,
+   "decision": "spam",
+   "tokens": 49
+  },
+  {
+   "id": "ham-0121",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.04322388166410796,
+   "decision": "ham",
+   "tokens": 78
+  },
+  {
+   "id": "ham-0123",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.5090499767099782,
+   "decision": "suspicious",
+   "tokens": 112
+  },
+  {
+   "id": "ham-0125",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9126134393744931,
+   "decision": "spam",
+   "tokens": 40
+  },
+  {
+   "id": "ham-0127",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.41820402924352956,
+   "decision": "suspicious",
+   "tokens": 83
+  },
+  {
+   "id": "ham-0129",
+   "label": 0,
+   "category": "marketing_legit",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.0025447433215049593,
+   "decision": "ham",
+   "tokens": 359
+  },
+  {
+   "id": "ham-0131",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 6.841949637197176e-05,
+   "decision": "ham",
+   "tokens": 112
+  },
+  {
+   "id": "ham-0133",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.23868635048843612,
+   "decision": "ham",
+   "tokens": 43
+  },
+  {
+   "id": "ham-0135",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.10226283117637913,
+   "decision": "ham",
+   "tokens": 254
+  },
+  {
+   "id": "ham-0137",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.5280775911275141,
+   "decision": "suspicious",
+   "tokens": 77
+  },
+  {
+   "id": "ham-0139",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.0006663506484950961,
+   "decision": "ham",
+   "tokens": 11
+  },
+  {
+   "id": "ham-0141",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.29154470446722924,
+   "decision": "ham",
+   "tokens": 269
+  },
+  {
+   "id": "ham-0143",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.0005192651853116631,
+   "decision": "ham",
+   "tokens": 153
+  },
+  {
+   "id": "ham-0145",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9736515986181081,
+   "decision": "spam",
+   "tokens": 27
+  },
+  {
+   "id": "ham-0147",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.6504902851738158,
+   "decision": "suspicious",
+   "tokens": 58
+  },
+  {
+   "id": "ham-0149",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.00034251815288042895,
+   "decision": "ham",
+   "tokens": 91
+  },
+  {
+   "id": "ham-0151",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.05306343881270078,
+   "decision": "ham",
+   "tokens": 31
+  },
+  {
+   "id": "ham-0153",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.0019375037115648664,
+   "decision": "ham",
+   "tokens": 245
+  },
+  {
+   "id": "ham-0155",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.0012011776673734958,
+   "decision": "ham",
+   "tokens": 260
+  },
+  {
+   "id": "ham-0157",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.5332419184843359,
+   "decision": "suspicious",
+   "tokens": 35
+  },
+  {
+   "id": "ham-0159",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.293904596289892,
+   "decision": "ham",
+   "tokens": 49
+  },
+  {
+   "id": "ham-0161",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.0007635741548393637,
+   "decision": "ham",
+   "tokens": 42
+  },
+  {
+   "id": "ham-0163",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 2.4469070776718727e-05,
+   "decision": "ham",
+   "tokens": 141
+  },
+  {
+   "id": "ham-0165",
+   "label": 0,
+   "category": "work",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9964890159666625,
+   "decision": "spam",
+   "tokens": 55
+  },
+  {
+   "id": "ham-0166",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.3775371371078935,
+   "decision": "suspicious",
+   "tokens": 5
+  },
+  {
+   "id": "ham-0168",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.039258871374029024,
+   "decision": "ham",
+   "tokens": 5
+  },
+  {
+   "id": "ham-0170",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.5812745896270946,
+   "decision": "suspicious",
+   "tokens": 4
+  },
+  {
+   "id": "ham-0172",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.24955751656983044,
+   "decision": "ham",
+   "tokens": 7
+  },
+  {
+   "id": "ham-0174",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9650342629214849,
+   "decision": "spam",
+   "tokens": 7
+  },
+  {
+   "id": "ham-0176",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.8325453096587333,
+   "decision": "suspicious",
+   "tokens": 4
+  },
+  {
+   "id": "ham-0178",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9896976007091498,
+   "decision": "spam",
+   "tokens": 6
+  },
+  {
+   "id": "ham-0180",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.11281780369401262,
+   "decision": "ham",
+   "tokens": 7
+  },
+  {
+   "id": "ham-0182",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7460823456310895,
+   "decision": "suspicious",
+   "tokens": 3
+  },
+  {
+   "id": "ham-0184",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.09098600776286525,
+   "decision": "ham",
+   "tokens": 10
+  },
+  {
+   "id": "ham-0186",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.05328417965158519,
+   "decision": "ham",
+   "tokens": 9
+  },
+  {
+   "id": "ham-0188",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7537915280899947,
+   "decision": "suspicious",
+   "tokens": 6
+  },
+  {
+   "id": "ham-0190",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.94294250272625,
+   "decision": "spam",
+   "tokens": 9
+  },
+  {
+   "id": "ham-0192",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9787862634034676,
+   "decision": "spam",
+   "tokens": 5
+  },
+  {
+   "id": "ham-0194",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.3062101323210241,
+   "decision": "ham",
+   "tokens": 14
+  },
+  {
+   "id": "ham-0196",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.042092799042455185,
+   "decision": "ham",
+   "tokens": 91
+  },
+  {
+   "id": "ham-0198",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.03738280874810561,
+   "decision": "ham",
+   "tokens": 97
+  },
+  {
+   "id": "ham-0200",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.6279861413969623,
+   "decision": "suspicious",
+   "tokens": 57
+  },
+  {
+   "id": "ham-0202",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.5382168315207317,
+   "decision": "suspicious",
+   "tokens": 33
+  },
+  {
+   "id": "ham-0204",
+   "label": 0,
+   "category": "personal",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.018912706090770275,
+   "decision": "ham",
+   "tokens": 32
+  },
+  {
+   "id": "ham-0206",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.989896878315555,
+   "decision": "spam",
+   "tokens": 101
+  },
+  {
+   "id": "ham-0208",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9831260930158874,
+   "decision": "spam",
+   "tokens": 37
+  },
+  {
+   "id": "ham-0210",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.3366065952468548,
+   "decision": "ham",
+   "tokens": 78
+  },
+  {
+   "id": "ham-0212",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.6383898223757379,
+   "decision": "suspicious",
+   "tokens": 236
+  },
+  {
+   "id": "ham-0214",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.16380072782971203,
+   "decision": "ham",
+   "tokens": 72
+  },
+  {
+   "id": "ham-0216",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9206319972429176,
+   "decision": "spam",
+   "tokens": 258
+  },
+  {
+   "id": "ham-0218",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9199752617331346,
+   "decision": "spam",
+   "tokens": 237
+  },
+  {
+   "id": "ham-0220",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.22640394320370297,
+   "decision": "ham",
+   "tokens": 230
+  },
+  {
+   "id": "ham-0222",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9900992588738764,
+   "decision": "spam",
+   "tokens": 74
+  },
+  {
+   "id": "ham-0224",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9723438242704981,
+   "decision": "spam",
+   "tokens": 255
+  },
+  {
+   "id": "ham-0226",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.03407035012673268,
+   "decision": "ham",
+   "tokens": 49
+  },
+  {
+   "id": "ham-0228",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9954535305494939,
+   "decision": "spam",
+   "tokens": 42
+  },
+  {
+   "id": "ham-0230",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9817778322963552,
+   "decision": "spam",
+   "tokens": 37
+  },
+  {
+   "id": "ham-0232",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.478894994216381,
+   "decision": "suspicious",
+   "tokens": 42
+  },
+  {
+   "id": "ham-0234",
+   "label": 0,
+   "category": "finance_travel",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9669589296064893,
+   "decision": "spam",
+   "tokens": 37
+  },
+  {
+   "id": "ham-0236",
+   "label": 0,
+   "category": "other",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.16850724887532573,
+   "decision": "ham",
+   "tokens": 65
+  },
+  {
+   "id": "ham-0238",
+   "label": 0,
+   "category": "other",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.14852248264553913,
+   "decision": "ham",
+   "tokens": 55
+  },
+  {
+   "id": "ham-0240",
+   "label": 0,
+   "category": "other",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.0365931684859458,
+   "decision": "ham",
+   "tokens": 219
+  },
+  {
+   "id": "ham-0242",
+   "label": 0,
+   "category": "other",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.19880243691445126,
+   "decision": "ham",
+   "tokens": 31
+  },
+  {
+   "id": "ham-0244",
+   "label": 0,
+   "category": "other",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.8323040349422616,
+   "decision": "suspicious",
+   "tokens": 27
+  },
+  {
+   "id": "ham-0246",
+   "label": 0,
+   "category": "other",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.05744206190909219,
+   "decision": "ham",
+   "tokens": 225
+  },
+  {
+   "id": "ham-0248",
+   "label": 0,
+   "category": "other",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.03133256178286125,
+   "decision": "ham",
+   "tokens": 216
+  },
+  {
+   "id": "ham-0250",
+   "label": 0,
+   "category": "other",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7258005652866707,
+   "decision": "suspicious",
+   "tokens": 49
+  },
+  {
+   "id": "spam-0001",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9964960283201805,
+   "decision": "spam",
+   "tokens": 94
+  },
+  {
+   "id": "spam-0003",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.8137531530900093,
+   "decision": "suspicious",
+   "tokens": 94
+  },
+  {
+   "id": "spam-0005",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9936437835901311,
+   "decision": "spam",
+   "tokens": 191
+  },
+  {
+   "id": "spam-0007",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9706604404656252,
+   "decision": "spam",
+   "tokens": 59
+  },
+  {
+   "id": "spam-0009",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9945444697030739,
+   "decision": "spam",
+   "tokens": 91
+  },
+  {
+   "id": "spam-0011",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9889711574288989,
+   "decision": "spam",
+   "tokens": 172
+  },
+  {
+   "id": "spam-0013",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9983908552667354,
+   "decision": "spam",
+   "tokens": 81
+  },
+  {
+   "id": "spam-0015",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.837333392620996,
+   "decision": "suspicious",
+   "tokens": 16
+  },
+  {
+   "id": "spam-0017",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9104809565856147,
+   "decision": "spam",
+   "tokens": 160
+  },
+  {
+   "id": "spam-0019",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.6567159116064474,
+   "decision": "suspicious",
+   "tokens": 54
+  },
+  {
+   "id": "spam-0021",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9999381302587543,
+   "decision": "spam",
+   "tokens": 27
+  },
+  {
+   "id": "spam-0023",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9530392209639125,
+   "decision": "spam",
+   "tokens": 151
+  },
+  {
+   "id": "spam-0025",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9753473640567429,
+   "decision": "spam",
+   "tokens": 41
+  },
+  {
+   "id": "spam-0027",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9996201838416197,
+   "decision": "spam",
+   "tokens": 38
+  },
+  {
+   "id": "spam-0029",
+   "label": 1,
+   "category": "credential_phishing",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9676882727519592,
+   "decision": "spam",
+   "tokens": 146
+  },
+  {
+   "id": "spam-0031",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9184984022147541,
+   "decision": "spam",
+   "tokens": 32
+  },
+  {
+   "id": "spam-0033",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.1088343388188311,
+   "decision": "ham",
+   "tokens": 45
+  },
+  {
+   "id": "spam-0035",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9830408198531405,
+   "decision": "spam",
+   "tokens": 72
+  },
+  {
+   "id": "spam-0037",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.2910403562201543,
+   "decision": "ham",
+   "tokens": 42
+  },
+  {
+   "id": "spam-0039",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.07331654503222645,
+   "decision": "ham",
+   "tokens": 45
+  },
+  {
+   "id": "spam-0041",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7245759325016291,
+   "decision": "suspicious",
+   "tokens": 48
+  },
+  {
+   "id": "spam-0043",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.03551660329938893,
+   "decision": "ham",
+   "tokens": 49
+  },
+  {
+   "id": "spam-0045",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9806696143191221,
+   "decision": "spam",
+   "tokens": 47
+  },
+  {
+   "id": "spam-0047",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7512686275713613,
+   "decision": "suspicious",
+   "tokens": 42
+  },
+  {
+   "id": "spam-0049",
+   "label": 1,
+   "category": "bec_invoice",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9374079557467769,
+   "decision": "spam",
+   "tokens": 48
+  },
+  {
+   "id": "spam-0051",
+   "label": 1,
+   "category": "scam_investment_crypto",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.996203041937734,
+   "decision": "spam",
+   "tokens": 51
+  },
+  {
+   "id": "spam-0053",
+   "label": 1,
+   "category": "scam_investment_crypto",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.02879621249154536,
+   "decision": "ham",
+   "tokens": 47
+  },
+  {
+   "id": "spam-0055",
+   "label": 1,
+   "category": "scam_investment_crypto",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9991587493180499,
+   "decision": "spam",
+   "tokens": 151
+  },
+  {
+   "id": "spam-0057",
+   "label": 1,
+   "category": "scam_investment_crypto",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9974605458778598,
+   "decision": "spam",
+   "tokens": 50
+  },
+  {
+   "id": "spam-0059",
+   "label": 1,
+   "category": "scam_investment_crypto",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7347488355631279,
+   "decision": "suspicious",
+   "tokens": 46
+  },
+  {
+   "id": "spam-0061",
+   "label": 1,
+   "category": "scam_investment_crypto",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9988691855508585,
+   "decision": "spam",
+   "tokens": 134
+  },
+  {
+   "id": "spam-0063",
+   "label": 1,
+   "category": "scam_investment_crypto",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9869708535730223,
+   "decision": "spam",
+   "tokens": 51
+  },
+  {
+   "id": "spam-0065",
+   "label": 1,
+   "category": "scam_investment_crypto",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9996978231213571,
+   "decision": "spam",
+   "tokens": 43
+  },
+  {
+   "id": "spam-0066",
+   "label": 1,
+   "category": "job_task_scam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.998106184913578,
+   "decision": "spam",
+   "tokens": 53
+  },
+  {
+   "id": "spam-0068",
+   "label": 1,
+   "category": "job_task_scam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.35474846191071857,
+   "decision": "suspicious",
+   "tokens": 47
+  },
+  {
+   "id": "spam-0070",
+   "label": 1,
+   "category": "job_task_scam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9859903297250133,
+   "decision": "spam",
+   "tokens": 143
+  },
+  {
+   "id": "spam-0072",
+   "label": 1,
+   "category": "job_task_scam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7186649781379129,
+   "decision": "suspicious",
+   "tokens": 65
+  },
+  {
+   "id": "spam-0074",
+   "label": 1,
+   "category": "job_task_scam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.99521504151427,
+   "decision": "spam",
+   "tokens": 42
+  },
+  {
+   "id": "spam-0076",
+   "label": 1,
+   "category": "job_task_scam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9963326690187971,
+   "decision": "spam",
+   "tokens": 159
+  },
+  {
+   "id": "spam-0078",
+   "label": 1,
+   "category": "job_task_scam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9864824293380984,
+   "decision": "spam",
+   "tokens": 33
+  },
+  {
+   "id": "spam-0080",
+   "label": 1,
+   "category": "job_task_scam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.897830488772651,
+   "decision": "spam",
+   "tokens": 30
+  },
+  {
+   "id": "spam-0081",
+   "label": 1,
+   "category": "advance_fee_lottery",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9991556721944838,
+   "decision": "spam",
+   "tokens": 69
+  },
+  {
+   "id": "spam-0083",
+   "label": 1,
+   "category": "advance_fee_lottery",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9980991255611329,
+   "decision": "spam",
+   "tokens": 66
+  },
+  {
+   "id": "spam-0085",
+   "label": 1,
+   "category": "advance_fee_lottery",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9997881237529591,
+   "decision": "spam",
+   "tokens": 162
+  },
+  {
+   "id": "spam-0087",
+   "label": 1,
+   "category": "advance_fee_lottery",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9985919882048278,
+   "decision": "spam",
+   "tokens": 42
+  },
+  {
+   "id": "spam-0089",
+   "label": 1,
+   "category": "advance_fee_lottery",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9896075566300403,
+   "decision": "spam",
+   "tokens": 50
+  },
+  {
+   "id": "spam-0091",
+   "label": 1,
+   "category": "advance_fee_lottery",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9979499549731653,
+   "decision": "spam",
+   "tokens": 154
+  },
+  {
+   "id": "spam-0093",
+   "label": 1,
+   "category": "advance_fee_lottery",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9931984851884853,
+   "decision": "spam",
+   "tokens": 49
+  },
+  {
+   "id": "spam-0095",
+   "label": 1,
+   "category": "advance_fee_lottery",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9992810465466516,
+   "decision": "spam",
+   "tokens": 41
+  },
+  {
+   "id": "spam-0096",
+   "label": 1,
+   "category": "kyc_tax_loan_india",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9999423823713313,
+   "decision": "spam",
+   "tokens": 36
+  },
+  {
+   "id": "spam-0098",
+   "label": 1,
+   "category": "kyc_tax_loan_india",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9313994436845342,
+   "decision": "spam",
+   "tokens": 55
+  },
+  {
+   "id": "spam-0100",
+   "label": 1,
+   "category": "kyc_tax_loan_india",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9959050100441794,
+   "decision": "spam",
+   "tokens": 142
+  },
+  {
+   "id": "spam-0102",
+   "label": 1,
+   "category": "kyc_tax_loan_india",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.993725578388519,
+   "decision": "spam",
+   "tokens": 26
+  },
+  {
+   "id": "spam-0104",
+   "label": 1,
+   "category": "kyc_tax_loan_india",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9989267079939631,
+   "decision": "spam",
+   "tokens": 28
+  },
+  {
+   "id": "spam-0106",
+   "label": 1,
+   "category": "kyc_tax_loan_india",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.998786591969788,
+   "decision": "spam",
+   "tokens": 168
+  },
+  {
+   "id": "spam-0108",
+   "label": 1,
+   "category": "kyc_tax_loan_india",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9981230422579033,
+   "decision": "spam",
+   "tokens": 51
+  },
+  {
+   "id": "spam-0110",
+   "label": 1,
+   "category": "kyc_tax_loan_india",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9983831782238064,
+   "decision": "spam",
+   "tokens": 50
+  },
+  {
+   "id": "spam-0111",
+   "label": 1,
+   "category": "extortion_techsupport",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9824448212278551,
+   "decision": "spam",
+   "tokens": 67
+  },
+  {
+   "id": "spam-0113",
+   "label": 1,
+   "category": "extortion_techsupport",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.7456306199594741,
+   "decision": "suspicious",
+   "tokens": 50
+  },
+  {
+   "id": "spam-0115",
+   "label": 1,
+   "category": "extortion_techsupport",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9709014056613263,
+   "decision": "spam",
+   "tokens": 148
+  },
+  {
+   "id": "spam-0117",
+   "label": 1,
+   "category": "extortion_techsupport",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9324363088571657,
+   "decision": "spam",
+   "tokens": 34
+  },
+  {
+   "id": "spam-0119",
+   "label": 1,
+   "category": "extortion_techsupport",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9856837680918527,
+   "decision": "spam",
+   "tokens": 43
+  },
+  {
+   "id": "spam-0121",
+   "label": 1,
+   "category": "extortion_techsupport",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9716416892404713,
+   "decision": "spam",
+   "tokens": 165
+  },
+  {
+   "id": "spam-0123",
+   "label": 1,
+   "category": "extortion_techsupport",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9744944961846516,
+   "decision": "spam",
+   "tokens": 31
+  },
+  {
+   "id": "spam-0125",
+   "label": 1,
+   "category": "extortion_techsupport",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.988293841958717,
+   "decision": "spam",
+   "tokens": 49
+  },
+  {
+   "id": "spam-0126",
+   "label": 1,
+   "category": "promo_junk",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9999444033080822,
+   "decision": "spam",
+   "tokens": 23
+  },
+  {
+   "id": "spam-0128",
+   "label": 1,
+   "category": "promo_junk",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.4017680427621611,
+   "decision": "suspicious",
+   "tokens": 57
+  },
+  {
+   "id": "spam-0130",
+   "label": 1,
+   "category": "promo_junk",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9998125329604486,
+   "decision": "spam",
+   "tokens": 131
+  },
+  {
+   "id": "spam-0132",
+   "label": 1,
+   "category": "promo_junk",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9651095698696165,
+   "decision": "spam",
+   "tokens": 33
+  },
+  {
+   "id": "spam-0134",
+   "label": 1,
+   "category": "promo_junk",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9876550182978688,
+   "decision": "spam",
+   "tokens": 41
+  },
+  {
+   "id": "spam-0136",
+   "label": 1,
+   "category": "promo_junk",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9999975161780393,
+   "decision": "spam",
+   "tokens": 129
+  },
+  {
+   "id": "spam-0138",
+   "label": 1,
+   "category": "promo_junk",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9893801556680032,
+   "decision": "spam",
+   "tokens": 42
+  },
+  {
+   "id": "spam-0140",
+   "label": 1,
+   "category": "promo_junk",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.8965800509964948,
+   "decision": "spam",
+   "tokens": 14
+  },
+  {
+   "id": "spam-0141",
+   "label": 1,
+   "category": "short_spam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9841747618636834,
+   "decision": "spam",
+   "tokens": 9
+  },
+  {
+   "id": "spam-0143",
+   "label": 1,
+   "category": "short_spam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9260530627825387,
+   "decision": "spam",
+   "tokens": 7
+  },
+  {
+   "id": "spam-0145",
+   "label": 1,
+   "category": "short_spam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9996806791865235,
+   "decision": "spam",
+   "tokens": 9
+  },
+  {
+   "id": "spam-0147",
+   "label": 1,
+   "category": "short_spam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.999983781582152,
+   "decision": "spam",
+   "tokens": 11
+  },
+  {
+   "id": "spam-0149",
+   "label": 1,
+   "category": "short_spam",
+   "origin": "synthetic",
+   "split": "dev",
+   "score": 0.9430769938235406,
+   "decision": "spam",
+   "tokens": 10
+  },
+  {
+   "id": "intern-00001",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7932274398354859,
+   "decision": "suspicious",
+   "tokens": 113
+  },
+  {
+   "id": "intern-00003",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9805259490020045,
+   "decision": "spam",
+   "tokens": 28
+  },
+  {
+   "id": "intern-00009",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.641989978036982,
+   "decision": "suspicious",
+   "tokens": 146
+  },
+  {
+   "id": "intern-00015",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6893424315170339,
+   "decision": "suspicious",
+   "tokens": 105
+  },
+  {
+   "id": "intern-00024",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.12557367652126553,
+   "decision": "ham",
+   "tokens": 22
+  },
+  {
+   "id": "intern-00028",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9224552523259969,
+   "decision": "spam",
+   "tokens": 34
+  },
+  {
+   "id": "intern-00029",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9452971491682741,
+   "decision": "spam",
+   "tokens": 162
+  },
+  {
+   "id": "intern-00030",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9787683287303243,
+   "decision": "spam",
+   "tokens": 50
+  },
+  {
+   "id": "intern-00036",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.39474983634739824,
+   "decision": "suspicious",
+   "tokens": 198
+  },
+  {
+   "id": "intern-00037",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.4477703026355379,
+   "decision": "suspicious",
+   "tokens": 9
+  },
+  {
+   "id": "intern-00045",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0099466499682857,
+   "decision": "ham",
+   "tokens": 1250
+  },
+  {
+   "id": "intern-00046",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2125570544924118,
+   "decision": "ham",
+   "tokens": 129
+  },
+  {
+   "id": "intern-00054",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.4972216634340913,
+   "decision": "suspicious",
+   "tokens": 126
+  },
+  {
+   "id": "intern-00055",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5726253088747867,
+   "decision": "suspicious",
+   "tokens": 24
+  },
+  {
+   "id": "intern-00062",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.018587323712868226,
+   "decision": "ham",
+   "tokens": 165
+  },
+  {
+   "id": "intern-00064",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.019668219745593102,
+   "decision": "ham",
+   "tokens": 110
+  },
+  {
+   "id": "intern-00074",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7825157354907815,
+   "decision": "suspicious",
+   "tokens": 21
+  },
+  {
+   "id": "intern-00075",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9732308924105542,
+   "decision": "spam",
+   "tokens": 36
+  },
+  {
+   "id": "intern-00081",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8817243152501328,
+   "decision": "suspicious",
+   "tokens": 270
+  },
+  {
+   "id": "intern-00082",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8403014120660621,
+   "decision": "suspicious",
+   "tokens": 135
+  },
+  {
+   "id": "intern-00086",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7156051107994392,
+   "decision": "suspicious",
+   "tokens": 25
+  },
+  {
+   "id": "intern-00088",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9525122126634422,
+   "decision": "spam",
+   "tokens": 28
+  },
+  {
+   "id": "intern-00089",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8803356165489701,
+   "decision": "suspicious",
+   "tokens": 129
+  },
+  {
+   "id": "intern-00098",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5421082873651842,
+   "decision": "suspicious",
+   "tokens": 10
+  },
+  {
+   "id": "intern-00105",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.373281895774316,
+   "decision": "suspicious",
+   "tokens": 128
+  },
+  {
+   "id": "intern-00106",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.05370350130239727,
+   "decision": "ham",
+   "tokens": 158
+  },
+  {
+   "id": "intern-00107",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.665883018416903,
+   "decision": "suspicious",
+   "tokens": 346
+  },
+  {
+   "id": "intern-00110",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.19043151170598996,
+   "decision": "ham",
+   "tokens": 195
+  },
+  {
+   "id": "intern-00112",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9533373078143451,
+   "decision": "spam",
+   "tokens": 67
+  },
+  {
+   "id": "intern-00115",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9530405286968424,
+   "decision": "spam",
+   "tokens": 91
+  },
+  {
+   "id": "intern-00163",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7671831943467999,
+   "decision": "suspicious",
+   "tokens": 248
+  },
+  {
+   "id": "intern-00169",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9573501060813308,
+   "decision": "spam",
+   "tokens": 258
+  },
+  {
+   "id": "intern-00174",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8834276676905763,
+   "decision": "suspicious",
+   "tokens": 218
+  },
+  {
+   "id": "intern-00180",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.46415547216858133,
+   "decision": "suspicious",
+   "tokens": 304
+  },
+  {
+   "id": "intern-00182",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.22176430753351659,
+   "decision": "ham",
+   "tokens": 294
+  },
+  {
+   "id": "intern-00183",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.881807949849251,
+   "decision": "suspicious",
+   "tokens": 252
+  },
+  {
+   "id": "intern-00186",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7241552087585317,
+   "decision": "suspicious",
+   "tokens": 304
+  },
+  {
+   "id": "intern-00193",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.02896764647447366,
+   "decision": "ham",
+   "tokens": 201
+  },
+  {
+   "id": "intern-00194",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.03551153739500365,
+   "decision": "ham",
+   "tokens": 237
+  },
+  {
+   "id": "intern-00201",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.21288194338215635,
+   "decision": "ham",
+   "tokens": 281
+  },
+  {
+   "id": "intern-00203",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6316107280605384,
+   "decision": "suspicious",
+   "tokens": 240
+  },
+  {
+   "id": "intern-00205",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.031074071039439752,
+   "decision": "ham",
+   "tokens": 331
+  },
+  {
+   "id": "intern-00219",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8449184152946493,
+   "decision": "suspicious",
+   "tokens": 197
+  },
+  {
+   "id": "intern-00220",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5992285610766518,
+   "decision": "suspicious",
+   "tokens": 198
+  },
+  {
+   "id": "intern-00227",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.20241483580355488,
+   "decision": "ham",
+   "tokens": 310
+  },
+  {
+   "id": "intern-00228",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.05697658692585025,
+   "decision": "ham",
+   "tokens": 262
+  },
+  {
+   "id": "intern-00232",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8722703085260014,
+   "decision": "suspicious",
+   "tokens": 192
+  },
+  {
+   "id": "intern-00235",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7831081127511965,
+   "decision": "suspicious",
+   "tokens": 197
+  },
+  {
+   "id": "intern-00237",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.046240842165693595,
+   "decision": "ham",
+   "tokens": 219
+  },
+  {
+   "id": "intern-00246",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7185981615773548,
+   "decision": "suspicious",
+   "tokens": 54
+  },
+  {
+   "id": "intern-00248",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.09593486614125026,
+   "decision": "ham",
+   "tokens": 131
+  },
+  {
+   "id": "intern-00251",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5814018391634851,
+   "decision": "suspicious",
+   "tokens": 127
+  },
+  {
+   "id": "intern-00255",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9546328714890635,
+   "decision": "spam",
+   "tokens": 679
+  },
+  {
+   "id": "intern-00260",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9662891008272191,
+   "decision": "spam",
+   "tokens": 216
+  },
+  {
+   "id": "intern-00261",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7503010428536697,
+   "decision": "suspicious",
+   "tokens": 52
+  },
+  {
+   "id": "intern-00269",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.03739990036384665,
+   "decision": "ham",
+   "tokens": 248
+  },
+  {
+   "id": "intern-00273",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7441030865103079,
+   "decision": "suspicious",
+   "tokens": 43
+  },
+  {
+   "id": "intern-00274",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.43086077529512196,
+   "decision": "suspicious",
+   "tokens": 693
+  },
+  {
+   "id": "intern-00275",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9889212918591394,
+   "decision": "spam",
+   "tokens": 122
+  },
+  {
+   "id": "intern-00277",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8750575741837598,
+   "decision": "suspicious",
+   "tokens": 202
+  },
+  {
+   "id": "intern-00281",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.892676372198781,
+   "decision": "suspicious",
+   "tokens": 124
+  },
+  {
+   "id": "intern-00283",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.05586804987155921,
+   "decision": "ham",
+   "tokens": 122
+  },
+  {
+   "id": "intern-00285",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.49137280205515343,
+   "decision": "suspicious",
+   "tokens": 187
+  },
+  {
+   "id": "intern-00288",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.46303115700054664,
+   "decision": "suspicious",
+   "tokens": 23
+  },
+  {
+   "id": "intern-00291",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.009008970264709473,
+   "decision": "ham",
+   "tokens": 99
+  },
+  {
+   "id": "intern-00292",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8824261235777738,
+   "decision": "suspicious",
+   "tokens": 24
+  },
+  {
+   "id": "intern-00295",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2086761294207155,
+   "decision": "ham",
+   "tokens": 67
+  },
+  {
+   "id": "intern-00297",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2862404557192869,
+   "decision": "ham",
+   "tokens": 179
+  },
+  {
+   "id": "intern-00299",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7911671980367239,
+   "decision": "suspicious",
+   "tokens": 177
+  },
+  {
+   "id": "intern-00319",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9990926236655602,
+   "decision": "spam",
+   "tokens": 60
+  },
+  {
+   "id": "intern-00328",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9182924938523054,
+   "decision": "spam",
+   "tokens": 299
+  },
+  {
+   "id": "intern-00358",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9714583675817229,
+   "decision": "spam",
+   "tokens": 93
+  },
+  {
+   "id": "intern-00387",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.991847928582889,
+   "decision": "spam",
+   "tokens": 385
+  },
+  {
+   "id": "intern-00407",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9979366772509064,
+   "decision": "spam",
+   "tokens": 452
+  },
+  {
+   "id": "intern-00481",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9644915824972646,
+   "decision": "spam",
+   "tokens": 705
+  },
+  {
+   "id": "intern-00483",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9995160428839786,
+   "decision": "spam",
+   "tokens": 40
+  },
+  {
+   "id": "intern-00508",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9992236527213847,
+   "decision": "spam",
+   "tokens": 153
+  },
+  {
+   "id": "intern-00550",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9998840064068031,
+   "decision": "spam",
+   "tokens": 42
+  },
+  {
+   "id": "intern-00557",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9061215192428955,
+   "decision": "spam",
+   "tokens": 257
+  },
+  {
+   "id": "intern-00562",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9814547824609379,
+   "decision": "spam",
+   "tokens": 57
+  },
+  {
+   "id": "intern-00565",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9978764694234257,
+   "decision": "spam",
+   "tokens": 70
+  },
+  {
+   "id": "intern-00572",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9966799862322284,
+   "decision": "spam",
+   "tokens": 63
+  },
+  {
+   "id": "intern-00590",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9963694957185593,
+   "decision": "spam",
+   "tokens": 220
+  },
+  {
+   "id": "intern-00625",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9900770266262476,
+   "decision": "spam",
+   "tokens": 98
+  },
+  {
+   "id": "intern-00636",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9972269559968868,
+   "decision": "spam",
+   "tokens": 199
+  },
+  {
+   "id": "intern-00656",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9996294981169072,
+   "decision": "spam",
+   "tokens": 48
+  },
+  {
+   "id": "intern-00669",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9999547294244157,
+   "decision": "spam",
+   "tokens": 43
+  },
+  {
+   "id": "intern-00698",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7729807704650211,
+   "decision": "suspicious",
+   "tokens": 339
+  },
+  {
+   "id": "intern-00709",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.999262761478756,
+   "decision": "spam",
+   "tokens": 259
+  },
+  {
+   "id": "intern-00716",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9997512672711929,
+   "decision": "spam",
+   "tokens": 46
+  },
+  {
+   "id": "intern-00797",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9990425673420356,
+   "decision": "spam",
+   "tokens": 28
+  },
+  {
+   "id": "intern-00806",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.994258728728366,
+   "decision": "spam",
+   "tokens": 133
+  },
+  {
+   "id": "intern-00825",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9995059630210199,
+   "decision": "spam",
+   "tokens": 61
+  },
+  {
+   "id": "intern-00863",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9695729991129436,
+   "decision": "spam",
+   "tokens": 112
+  },
+  {
+   "id": "intern-00929",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9654856625748346,
+   "decision": "spam",
+   "tokens": 62
+  },
+  {
+   "id": "intern-01006",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.45916205798479365,
+   "decision": "suspicious",
+   "tokens": 177
+  },
+  {
+   "id": "intern-01014",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9780165390503008,
+   "decision": "spam",
+   "tokens": 90
+  },
+  {
+   "id": "intern-01042",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9887840458381494,
+   "decision": "spam",
+   "tokens": 48
+  },
+  {
+   "id": "intern-01043",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9995439007143493,
+   "decision": "spam",
+   "tokens": 61
+  },
+  {
+   "id": "intern-01049",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9975441407934197,
+   "decision": "spam",
+   "tokens": 153
+  },
+  {
+   "id": "intern-01055",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9820344235879686,
+   "decision": "spam",
+   "tokens": 140
+  },
+  {
+   "id": "intern-01066",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.999721193747584,
+   "decision": "spam",
+   "tokens": 94
+  },
+  {
+   "id": "intern-01070",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9246100205182323,
+   "decision": "spam",
+   "tokens": 250
+  },
+  {
+   "id": "intern-01075",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9973637778152226,
+   "decision": "spam",
+   "tokens": 69
+  },
+  {
+   "id": "intern-01079",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9688959580438208,
+   "decision": "spam",
+   "tokens": 137
+  },
+  {
+   "id": "intern-01090",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.999620887968762,
+   "decision": "spam",
+   "tokens": 474
+  },
+  {
+   "id": "intern-01095",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9996904510038566,
+   "decision": "spam",
+   "tokens": 41
+  },
+  {
+   "id": "intern-01096",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9960920998445005,
+   "decision": "spam",
+   "tokens": 563
+  },
+  {
+   "id": "intern-01098",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.996772459679431,
+   "decision": "spam",
+   "tokens": 284
+  },
+  {
+   "id": "intern-01118",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9972002616797275,
+   "decision": "spam",
+   "tokens": 80
+  },
+  {
+   "id": "intern-01137",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.99680842917433,
+   "decision": "spam",
+   "tokens": 396
+  },
+  {
+   "id": "intern-01165",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.992156623095794,
+   "decision": "spam",
+   "tokens": 98
+  },
+  {
+   "id": "intern-01178",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9008857342006521,
+   "decision": "spam",
+   "tokens": 4200
+  },
+  {
+   "id": "intern-01185",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9654399643169508,
+   "decision": "spam",
+   "tokens": 86
+  },
+  {
+   "id": "intern-01190",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9973317890282316,
+   "decision": "spam",
+   "tokens": 192
+  },
+  {
+   "id": "intern-01197",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9999266070096228,
+   "decision": "spam",
+   "tokens": 34
+  },
+  {
+   "id": "intern-01209",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.999849307394134,
+   "decision": "spam",
+   "tokens": 58
+  },
+  {
+   "id": "intern-01212",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9953434024189597,
+   "decision": "spam",
+   "tokens": 214
+  },
+  {
+   "id": "intern-01216",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9999458783731305,
+   "decision": "spam",
+   "tokens": 35
+  },
+  {
+   "id": "intern-01217",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9968590195804844,
+   "decision": "spam",
+   "tokens": 77
+  },
+  {
+   "id": "intern-01223",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9486018056113483,
+   "decision": "spam",
+   "tokens": 185
+  },
+  {
+   "id": "intern-01228",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9999478426474844,
+   "decision": "spam",
+   "tokens": 33
+  },
+  {
+   "id": "intern-01239",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9588592258217375,
+   "decision": "spam",
+   "tokens": 166
+  },
+  {
+   "id": "intern-01242",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9691914347373475,
+   "decision": "spam",
+   "tokens": 80
+  },
+  {
+   "id": "intern-01243",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9998134907999011,
+   "decision": "spam",
+   "tokens": 147
+  },
+  {
+   "id": "intern-01265",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8867113509910028,
+   "decision": "suspicious",
+   "tokens": 72
+  },
+  {
+   "id": "intern-01266",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9949977573086597,
+   "decision": "spam",
+   "tokens": 69
+  },
+  {
+   "id": "intern-01267",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9845852663625154,
+   "decision": "spam",
+   "tokens": 187
+  },
+  {
+   "id": "intern-01273",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9895295958993862,
+   "decision": "spam",
+   "tokens": 589
+  },
+  {
+   "id": "intern-01282",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9992009752139471,
+   "decision": "spam",
+   "tokens": 188
+  },
+  {
+   "id": "intern-01292",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8522830422413937,
+   "decision": "suspicious",
+   "tokens": 120
+  },
+  {
+   "id": "intern-01311",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9943720258747468,
+   "decision": "spam",
+   "tokens": 322
+  },
+  {
+   "id": "intern-01383",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.05280130575955857,
+   "decision": "ham",
+   "tokens": 296
+  },
+  {
+   "id": "intern-01387",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7835786721001841,
+   "decision": "suspicious",
+   "tokens": 198
+  },
+  {
+   "id": "intern-01392",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7747510009758968,
+   "decision": "suspicious",
+   "tokens": 197
+  },
+  {
+   "id": "intern-01396",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6799208928598003,
+   "decision": "suspicious",
+   "tokens": 195
+  },
+  {
+   "id": "intern-01402",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8358999822532267,
+   "decision": "suspicious",
+   "tokens": 192
+  },
+  {
+   "id": "intern-01403",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.13991709537898722,
+   "decision": "ham",
+   "tokens": 301
+  },
+  {
+   "id": "intern-01404",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.3249911014937428,
+   "decision": "ham",
+   "tokens": 127
+  },
+  {
+   "id": "intern-01407",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7250027099987495,
+   "decision": "suspicious",
+   "tokens": 201
+  },
+  {
+   "id": "intern-01408",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.21587816821961955,
+   "decision": "ham",
+   "tokens": 329
+  },
+  {
+   "id": "intern-01411",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8522126891085058,
+   "decision": "suspicious",
+   "tokens": 198
+  },
+  {
+   "id": "intern-01415",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.030707836861096117,
+   "decision": "ham",
+   "tokens": 449
+  },
+  {
+   "id": "intern-01417",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.009301124518454785,
+   "decision": "ham",
+   "tokens": 762
+  },
+  {
+   "id": "intern-01420",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2048104085773936,
+   "decision": "ham",
+   "tokens": 161
+  },
+  {
+   "id": "intern-01421",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9368146078115529,
+   "decision": "spam",
+   "tokens": 48
+  },
+  {
+   "id": "intern-01422",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9682479278836071,
+   "decision": "spam",
+   "tokens": 118
+  },
+  {
+   "id": "intern-01429",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.1728663075256918,
+   "decision": "ham",
+   "tokens": 533
+  },
+  {
+   "id": "intern-01433",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.20882790971277912,
+   "decision": "ham",
+   "tokens": 160
+  },
+  {
+   "id": "intern-01435",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7414344830609777,
+   "decision": "suspicious",
+   "tokens": 316
+  },
+  {
+   "id": "intern-01441",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.055041763826408824,
+   "decision": "ham",
+   "tokens": 216
+  },
+  {
+   "id": "intern-01446",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.3063962225950164,
+   "decision": "ham",
+   "tokens": 309
+  },
+  {
+   "id": "intern-01448",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8905778690672029,
+   "decision": "suspicious",
+   "tokens": 105
+  },
+  {
+   "id": "intern-01450",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5915398571987583,
+   "decision": "suspicious",
+   "tokens": 93
+  },
+  {
+   "id": "intern-01451",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9120033586705366,
+   "decision": "spam",
+   "tokens": 45
+  },
+  {
+   "id": "intern-01452",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.047277581030820165,
+   "decision": "ham",
+   "tokens": 31
+  },
+  {
+   "id": "intern-01453",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.42012014560463323,
+   "decision": "suspicious",
+   "tokens": 142
+  },
+  {
+   "id": "intern-01455",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.20453701704809646,
+   "decision": "ham",
+   "tokens": 193
+  },
+  {
+   "id": "intern-01459",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.05047043486823394,
+   "decision": "ham",
+   "tokens": 323
+  },
+  {
+   "id": "intern-01464",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7087257509492864,
+   "decision": "suspicious",
+   "tokens": 210
+  },
+  {
+   "id": "intern-01465",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5142854700048545,
+   "decision": "suspicious",
+   "tokens": 295
+  },
+  {
+   "id": "intern-01467",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9759178282615905,
+   "decision": "spam",
+   "tokens": 473
+  },
+  {
+   "id": "intern-01468",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0009515463194793726,
+   "decision": "ham",
+   "tokens": 1129
+  },
+  {
+   "id": "intern-01478",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.02890463252517043,
+   "decision": "ham",
+   "tokens": 102
+  },
+  {
+   "id": "intern-01482",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9863113687001707,
+   "decision": "spam",
+   "tokens": 452
+  },
+  {
+   "id": "intern-01486",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5760892328495292,
+   "decision": "suspicious",
+   "tokens": 248
+  },
+  {
+   "id": "intern-01490",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.004966671788091897,
+   "decision": "ham",
+   "tokens": 38
+  },
+  {
+   "id": "intern-01495",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.02738419408959097,
+   "decision": "ham",
+   "tokens": 635
+  },
+  {
+   "id": "intern-01496",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0841221631404886,
+   "decision": "ham",
+   "tokens": 86
+  },
+  {
+   "id": "intern-01498",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.06252415837216382,
+   "decision": "ham",
+   "tokens": 607
+  },
+  {
+   "id": "intern-01500",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0011691086693996976,
+   "decision": "ham",
+   "tokens": 1179
+  },
+  {
+   "id": "intern-01502",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.04053164105947117,
+   "decision": "ham",
+   "tokens": 1603
+  },
+  {
+   "id": "intern-01503",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.46896553081790504,
+   "decision": "suspicious",
+   "tokens": 224
+  },
+  {
+   "id": "intern-01504",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.051864836638750016,
+   "decision": "ham",
+   "tokens": 253
+  },
+  {
+   "id": "intern-01508",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.36623228733567864,
+   "decision": "suspicious",
+   "tokens": 357
+  },
+  {
+   "id": "intern-01509",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.4110377275210286,
+   "decision": "suspicious",
+   "tokens": 341
+  },
+  {
+   "id": "intern-01511",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.49515885652702585,
+   "decision": "suspicious",
+   "tokens": 54
+  },
+  {
+   "id": "intern-01514",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.4932513516861672,
+   "decision": "suspicious",
+   "tokens": 271
+  },
+  {
+   "id": "intern-01515",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.055667935138000425,
+   "decision": "ham",
+   "tokens": 398
+  },
+  {
+   "id": "intern-01516",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.04132691290450879,
+   "decision": "ham",
+   "tokens": 302
+  },
+  {
+   "id": "intern-01517",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.018148105547360842,
+   "decision": "ham",
+   "tokens": 1335
+  },
+  {
+   "id": "intern-01522",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9398569112220544,
+   "decision": "spam",
+   "tokens": 81
+  },
+  {
+   "id": "intern-01526",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7317207475621427,
+   "decision": "suspicious",
+   "tokens": 194
+  },
+  {
+   "id": "intern-01527",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.037171975652607055,
+   "decision": "ham",
+   "tokens": 971
+  },
+  {
+   "id": "intern-01528",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.00564217654128922,
+   "decision": "ham",
+   "tokens": 820
+  },
+  {
+   "id": "intern-01530",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.07669880382054994,
+   "decision": "ham",
+   "tokens": 128
+  },
+  {
+   "id": "intern-01532",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.013023044005688385,
+   "decision": "ham",
+   "tokens": 807
+  },
+  {
+   "id": "intern-01537",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.007440912969933566,
+   "decision": "ham",
+   "tokens": 791
+  },
+  {
+   "id": "intern-01538",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8029783157382168,
+   "decision": "suspicious",
+   "tokens": 488
+  },
+  {
+   "id": "intern-01541",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9421518917853229,
+   "decision": "spam",
+   "tokens": 114
+  },
+  {
+   "id": "intern-01543",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6527536966862003,
+   "decision": "suspicious",
+   "tokens": 192
+  },
+  {
+   "id": "intern-01544",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.4902119636145003,
+   "decision": "suspicious",
+   "tokens": 239
+  },
+  {
+   "id": "intern-01545",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.002694659399846305,
+   "decision": "ham",
+   "tokens": 1426
+  },
+  {
+   "id": "intern-01551",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.3821205234950715,
+   "decision": "suspicious",
+   "tokens": 385
+  },
+  {
+   "id": "intern-01554",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.004402403977087549,
+   "decision": "ham",
+   "tokens": 476
+  },
+  {
+   "id": "intern-01558",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8749519870418834,
+   "decision": "suspicious",
+   "tokens": 113
+  },
+  {
+   "id": "intern-01560",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9742121159754965,
+   "decision": "spam",
+   "tokens": 100
+  },
+  {
+   "id": "intern-01563",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0019407073601671516,
+   "decision": "ham",
+   "tokens": 1240
+  },
+  {
+   "id": "intern-01569",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5050679843545921,
+   "decision": "suspicious",
+   "tokens": 218
+  },
+  {
+   "id": "intern-01576",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9051748705185153,
+   "decision": "spam",
+   "tokens": 223
+  },
+  {
+   "id": "intern-01584",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6942519109743943,
+   "decision": "suspicious",
+   "tokens": 386
+  },
+  {
+   "id": "intern-01596",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.002555427918482904,
+   "decision": "ham",
+   "tokens": 1243
+  },
+  {
+   "id": "intern-01597",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.30534841204047986,
+   "decision": "ham",
+   "tokens": 206
+  },
+  {
+   "id": "intern-01598",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.38784599154239013,
+   "decision": "suspicious",
+   "tokens": 170
+  },
+  {
+   "id": "intern-01603",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.46208736330325884,
+   "decision": "suspicious",
+   "tokens": 227
+  },
+  {
+   "id": "intern-01604",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.3419983063465249,
+   "decision": "suspicious",
+   "tokens": 374
+  },
+  {
+   "id": "intern-01606",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0033443212840260955,
+   "decision": "ham",
+   "tokens": 1310
+  },
+  {
+   "id": "intern-01609",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.42384725457629024,
+   "decision": "suspicious",
+   "tokens": 222
+  },
+  {
+   "id": "intern-01610",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.012187733492620645,
+   "decision": "ham",
+   "tokens": 884
+  },
+  {
+   "id": "intern-01612",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.773692192276037,
+   "decision": "suspicious",
+   "tokens": 262
+  },
+  {
+   "id": "intern-01614",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.08156580748118428,
+   "decision": "ham",
+   "tokens": 103
+  },
+  {
+   "id": "intern-01621",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.060883059975820136,
+   "decision": "ham",
+   "tokens": 155
+  },
+  {
+   "id": "intern-01622",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.04649105237819412,
+   "decision": "ham",
+   "tokens": 433
+  },
+  {
+   "id": "intern-01623",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2538859856730545,
+   "decision": "ham",
+   "tokens": 145
+  },
+  {
+   "id": "intern-01624",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2747093521157854,
+   "decision": "ham",
+   "tokens": 151
+  },
+  {
+   "id": "intern-01633",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.15236191828543752,
+   "decision": "ham",
+   "tokens": 176
+  },
+  {
+   "id": "intern-01634",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.024626744819685978,
+   "decision": "ham",
+   "tokens": 107
+  },
+  {
+   "id": "intern-01639",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.037031598506022535,
+   "decision": "ham",
+   "tokens": 146
+  },
+  {
+   "id": "intern-01643",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.07985172351896178,
+   "decision": "ham",
+   "tokens": 158
+  },
+  {
+   "id": "intern-01647",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.1704891825329392,
+   "decision": "ham",
+   "tokens": 334
+  },
+  {
+   "id": "intern-01648",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.22192967481186904,
+   "decision": "ham",
+   "tokens": 162
+  },
+  {
+   "id": "intern-01653",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.019061605991883623,
+   "decision": "ham",
+   "tokens": 172
+  },
+  {
+   "id": "intern-01654",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7846626367709524,
+   "decision": "suspicious",
+   "tokens": 162
+  },
+  {
+   "id": "intern-01656",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.010735325035193491,
+   "decision": "ham",
+   "tokens": 167
+  },
+  {
+   "id": "intern-01660",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.013849125027411983,
+   "decision": "ham",
+   "tokens": 99
+  },
+  {
+   "id": "intern-01663",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.020883662809301026,
+   "decision": "ham",
+   "tokens": 1130
+  },
+  {
+   "id": "intern-01668",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.014072456665980542,
+   "decision": "ham",
+   "tokens": 169
+  },
+  {
+   "id": "intern-01671",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2843737340772893,
+   "decision": "ham",
+   "tokens": 159
+  },
+  {
+   "id": "intern-01672",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.21969054473860783,
+   "decision": "ham",
+   "tokens": 155
+  },
+  {
+   "id": "intern-01675",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.007127456964323044,
+   "decision": "ham",
+   "tokens": 101
+  },
+  {
+   "id": "intern-01677",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.1491842739049741,
+   "decision": "ham",
+   "tokens": 166
+  },
+  {
+   "id": "intern-01682",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.02941472491486038,
+   "decision": "ham",
+   "tokens": 101
+  },
+  {
+   "id": "intern-01685",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.006105387404254901,
+   "decision": "ham",
+   "tokens": 101
+  },
+  {
+   "id": "intern-01693",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.01582756706771319,
+   "decision": "ham",
+   "tokens": 101
+  },
+  {
+   "id": "intern-01696",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.013354089201828082,
+   "decision": "ham",
+   "tokens": 101
+  },
+  {
+   "id": "intern-01703",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.01575848280148764,
+   "decision": "ham",
+   "tokens": 103
+  },
+  {
+   "id": "intern-01704",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0485707846417492,
+   "decision": "ham",
+   "tokens": 993
+  },
+  {
+   "id": "intern-01710",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.008306904939087758,
+   "decision": "ham",
+   "tokens": 103
+  },
+  {
+   "id": "intern-01713",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.3533512017786471,
+   "decision": "suspicious",
+   "tokens": 134
+  },
+  {
+   "id": "intern-01714",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.14819591919741346,
+   "decision": "ham",
+   "tokens": 150
+  },
+  {
+   "id": "intern-01715",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.003665623610801375,
+   "decision": "ham",
+   "tokens": 101
+  },
+  {
+   "id": "intern-01717",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0576407110002074,
+   "decision": "ham",
+   "tokens": 156
+  },
+  {
+   "id": "intern-01729",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.016421331354065795,
+   "decision": "ham",
+   "tokens": 101
+  },
+  {
+   "id": "intern-01730",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7567124370754874,
+   "decision": "suspicious",
+   "tokens": 283
+  },
+  {
+   "id": "intern-01732",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7278354580499973,
+   "decision": "suspicious",
+   "tokens": 286
+  },
+  {
+   "id": "intern-01735",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.11341550651487484,
+   "decision": "ham",
+   "tokens": 257
+  },
+  {
+   "id": "intern-01739",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.1687855637440219,
+   "decision": "ham",
+   "tokens": 388
+  },
+  {
+   "id": "intern-01740",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9735506714239097,
+   "decision": "spam",
+   "tokens": 289
+  },
+  {
+   "id": "intern-01745",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.015873509235953334,
+   "decision": "ham",
+   "tokens": 228
+  },
+  {
+   "id": "intern-01746",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.011269679247023571,
+   "decision": "ham",
+   "tokens": 285
+  },
+  {
+   "id": "intern-01749",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.00579361515202536,
+   "decision": "ham",
+   "tokens": 197
+  },
+  {
+   "id": "intern-01751",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0016974453903810835,
+   "decision": "ham",
+   "tokens": 206
+  },
+  {
+   "id": "intern-01754",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0076577235125891915,
+   "decision": "ham",
+   "tokens": 170
+  },
+  {
+   "id": "intern-01756",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.016685252833498716,
+   "decision": "ham",
+   "tokens": 122
+  },
+  {
+   "id": "intern-01757",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.015071962179971006,
+   "decision": "ham",
+   "tokens": 122
+  },
+  {
+   "id": "intern-01761",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8961962936404944,
+   "decision": "spam",
+   "tokens": 271
+  },
+  {
+   "id": "intern-01763",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.41588280323028864,
+   "decision": "suspicious",
+   "tokens": 179
+  },
+  {
+   "id": "intern-01765",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.005464326250713062,
+   "decision": "ham",
+   "tokens": 1143
+  },
+  {
+   "id": "intern-01770",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.003859630696308695,
+   "decision": "ham",
+   "tokens": 795
+  },
+  {
+   "id": "intern-01775",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8183152336794486,
+   "decision": "suspicious",
+   "tokens": 188
+  },
+  {
+   "id": "intern-01776",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9519182909048157,
+   "decision": "spam",
+   "tokens": 163
+  },
+  {
+   "id": "intern-01778",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.891735118652888,
+   "decision": "suspicious",
+   "tokens": 169
+  },
+  {
+   "id": "intern-01782",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8374865887759061,
+   "decision": "suspicious",
+   "tokens": 166
+  },
+  {
+   "id": "intern-01785",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.58933125060524,
+   "decision": "suspicious",
+   "tokens": 207
+  },
+  {
+   "id": "intern-01792",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.1039927795010163,
+   "decision": "ham",
+   "tokens": 96
+  },
+  {
+   "id": "intern-01795",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.43826732974904825,
+   "decision": "suspicious",
+   "tokens": 88
+  },
+  {
+   "id": "intern-01806",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.06282421741768639,
+   "decision": "ham",
+   "tokens": 92
+  },
+  {
+   "id": "intern-01809",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6003246649554175,
+   "decision": "suspicious",
+   "tokens": 88
+  },
+  {
+   "id": "intern-01810",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.21560689207663283,
+   "decision": "ham",
+   "tokens": 92
+  },
+  {
+   "id": "intern-01812",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.4355830028449152,
+   "decision": "suspicious",
+   "tokens": 99
+  },
+  {
+   "id": "intern-01815",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2655529613529459,
+   "decision": "ham",
+   "tokens": 92
+  },
+  {
+   "id": "intern-01818",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.11784396269558564,
+   "decision": "ham",
+   "tokens": 89
+  },
+  {
+   "id": "intern-01825",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.4269921444398202,
+   "decision": "suspicious",
+   "tokens": 87
+  },
+  {
+   "id": "intern-01831",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.10471679511138292,
+   "decision": "ham",
+   "tokens": 89
+  },
+  {
+   "id": "intern-01832",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.35770955470091353,
+   "decision": "suspicious",
+   "tokens": 86
+  },
+  {
+   "id": "intern-01838",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6520777314974886,
+   "decision": "suspicious",
+   "tokens": 572
+  },
+  {
+   "id": "intern-01842",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9658308972453571,
+   "decision": "spam",
+   "tokens": 309
+  },
+  {
+   "id": "intern-01847",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.018988761699562883,
+   "decision": "ham",
+   "tokens": 1285
+  },
+  {
+   "id": "intern-01849",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9815423939364905,
+   "decision": "spam",
+   "tokens": 128
+  },
+  {
+   "id": "intern-01851",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8155263822123314,
+   "decision": "suspicious",
+   "tokens": 77
+  },
+  {
+   "id": "intern-01863",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.002350063944204908,
+   "decision": "ham",
+   "tokens": 648
+  },
+  {
+   "id": "intern-01866",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.010774452422301005,
+   "decision": "ham",
+   "tokens": 747
+  },
+  {
+   "id": "intern-01868",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6950253148341775,
+   "decision": "suspicious",
+   "tokens": 276
+  },
+  {
+   "id": "intern-01881",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.07237286504110305,
+   "decision": "ham",
+   "tokens": 298
+  },
+  {
+   "id": "intern-01883",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0908070218279156,
+   "decision": "ham",
+   "tokens": 118
+  },
+  {
+   "id": "intern-01885",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9963406433920567,
+   "decision": "spam",
+   "tokens": 84
+  },
+  {
+   "id": "intern-01886",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.21705733205884292,
+   "decision": "ham",
+   "tokens": 336
+  },
+  {
+   "id": "intern-01904",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8779877960006691,
+   "decision": "suspicious",
+   "tokens": 271
+  },
+  {
+   "id": "intern-01905",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9917171446712909,
+   "decision": "spam",
+   "tokens": 28
+  },
+  {
+   "id": "intern-01907",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9989261475144537,
+   "decision": "spam",
+   "tokens": 97
+  },
+  {
+   "id": "intern-01912",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9917690301322708,
+   "decision": "spam",
+   "tokens": 160
+  },
+  {
+   "id": "intern-01920",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8595585191093646,
+   "decision": "suspicious",
+   "tokens": 37
+  },
+  {
+   "id": "intern-01924",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8644707034209841,
+   "decision": "suspicious",
+   "tokens": 129
+  },
+  {
+   "id": "intern-01925",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.04259496542588326,
+   "decision": "ham",
+   "tokens": 867
+  },
+  {
+   "id": "intern-01927",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9987213748496678,
+   "decision": "spam",
+   "tokens": 88
+  },
+  {
+   "id": "intern-01928",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8359988232333768,
+   "decision": "suspicious",
+   "tokens": 59
+  },
+  {
+   "id": "intern-01929",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7567778028104083,
+   "decision": "suspicious",
+   "tokens": 43
+  },
+  {
+   "id": "intern-01931",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9657309186431966,
+   "decision": "spam",
+   "tokens": 202
+  },
+  {
+   "id": "intern-01932",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8908240390420376,
+   "decision": "suspicious",
+   "tokens": 127
+  },
+  {
+   "id": "intern-01934",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.572307037518838,
+   "decision": "suspicious",
+   "tokens": 71
+  },
+  {
+   "id": "intern-01936",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9424336413028288,
+   "decision": "spam",
+   "tokens": 46
+  },
+  {
+   "id": "intern-01943",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9940600231715073,
+   "decision": "spam",
+   "tokens": 50
+  },
+  {
+   "id": "intern-01946",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7030253635605578,
+   "decision": "suspicious",
+   "tokens": 38
+  },
+  {
+   "id": "intern-01947",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9588305032774912,
+   "decision": "spam",
+   "tokens": 55
+  },
+  {
+   "id": "intern-01948",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9671691811204731,
+   "decision": "spam",
+   "tokens": 37
+  },
+  {
+   "id": "intern-01949",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.577973094832156,
+   "decision": "suspicious",
+   "tokens": 166
+  },
+  {
+   "id": "intern-01952",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.23198736069384163,
+   "decision": "ham",
+   "tokens": 153
+  },
+  {
+   "id": "intern-01953",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8796969580674436,
+   "decision": "suspicious",
+   "tokens": 100
+  },
+  {
+   "id": "intern-01955",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.12149542799534056,
+   "decision": "ham",
+   "tokens": 119
+  },
+  {
+   "id": "intern-01957",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7567778028104083,
+   "decision": "suspicious",
+   "tokens": 43
+  },
+  {
+   "id": "intern-01966",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.99565059338153,
+   "decision": "spam",
+   "tokens": 49
+  },
+  {
+   "id": "intern-01971",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9926139998460084,
+   "decision": "spam",
+   "tokens": 144
+  },
+  {
+   "id": "intern-01974",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9530519004522839,
+   "decision": "spam",
+   "tokens": 79
+  },
+  {
+   "id": "intern-01977",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9477849986273005,
+   "decision": "spam",
+   "tokens": 74
+  },
+  {
+   "id": "intern-01983",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9824859645333248,
+   "decision": "spam",
+   "tokens": 75
+  },
+  {
+   "id": "intern-01985",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5385110951442671,
+   "decision": "suspicious",
+   "tokens": 325
+  },
+  {
+   "id": "intern-01989",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.33816262059103125,
+   "decision": "ham",
+   "tokens": 290
+  },
+  {
+   "id": "intern-01990",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6300491107670734,
+   "decision": "suspicious",
+   "tokens": 200
+  },
+  {
+   "id": "intern-01993",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.4757153655662962,
+   "decision": "suspicious",
+   "tokens": 378
+  },
+  {
+   "id": "intern-01995",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6700802858484981,
+   "decision": "suspicious",
+   "tokens": 205
+  },
+  {
+   "id": "intern-01999",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.07334552885932429,
+   "decision": "ham",
+   "tokens": 712
+  },
+  {
+   "id": "intern-02000",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.005088327045437771,
+   "decision": "ham",
+   "tokens": 720
+  },
+  {
+   "id": "intern-02002",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.31576732510211725,
+   "decision": "ham",
+   "tokens": 185
+  },
+  {
+   "id": "intern-02009",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.3133317496512205,
+   "decision": "ham",
+   "tokens": 134
+  },
+  {
+   "id": "intern-02017",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.055331799084406684,
+   "decision": "ham",
+   "tokens": 1373
+  },
+  {
+   "id": "intern-02021",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.1191890548188796,
+   "decision": "ham",
+   "tokens": 855
+  },
+  {
+   "id": "intern-02022",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5553724977221437,
+   "decision": "suspicious",
+   "tokens": 110
+  },
+  {
+   "id": "intern-02025",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.17058817275773533,
+   "decision": "ham",
+   "tokens": 498
+  },
+  {
+   "id": "intern-02028",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.031710022433435174,
+   "decision": "ham",
+   "tokens": 922
+  },
+  {
+   "id": "intern-02029",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7939484930864936,
+   "decision": "suspicious",
+   "tokens": 397
+  },
+  {
+   "id": "intern-02030",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.06643705270027019,
+   "decision": "ham",
+   "tokens": 196
+  },
+  {
+   "id": "intern-02034",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0009263243344279318,
+   "decision": "ham",
+   "tokens": 1657
+  },
+  {
+   "id": "intern-02036",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.18744963831901904,
+   "decision": "ham",
+   "tokens": 305
+  },
+  {
+   "id": "intern-02041",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.16389436916954048,
+   "decision": "ham",
+   "tokens": 5
+  },
+  {
+   "id": "intern-02043",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7502394100259167,
+   "decision": "suspicious",
+   "tokens": 153
+  },
+  {
+   "id": "intern-02048",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.20986540162565384,
+   "decision": "ham",
+   "tokens": 262
+  },
+  {
+   "id": "intern-02049",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.15058812502930968,
+   "decision": "ham",
+   "tokens": 226
+  },
+  {
+   "id": "intern-02052",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.38668146364068284,
+   "decision": "suspicious",
+   "tokens": 585
+  },
+  {
+   "id": "intern-02057",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.6366652802331699,
+   "decision": "suspicious",
+   "tokens": 576
+  },
+  {
+   "id": "intern-02063",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.31671079946695735,
+   "decision": "ham",
+   "tokens": 205
+  },
+  {
+   "id": "intern-02064",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9981013000840087,
+   "decision": "spam",
+   "tokens": 196
+  },
+  {
+   "id": "intern-02066",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8909142080261357,
+   "decision": "suspicious",
+   "tokens": 598
+  },
+  {
+   "id": "intern-02068",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.757639226923714,
+   "decision": "suspicious",
+   "tokens": 248
+  },
+  {
+   "id": "intern-02071",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.10369743548825087,
+   "decision": "ham",
+   "tokens": 222
+  },
+  {
+   "id": "intern-02078",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.11770081169032333,
+   "decision": "ham",
+   "tokens": 534
+  },
+  {
+   "id": "intern-02080",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2176372371441854,
+   "decision": "ham",
+   "tokens": 684
+  },
+  {
+   "id": "intern-02082",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.12265476218082234,
+   "decision": "ham",
+   "tokens": 506
+  },
+  {
+   "id": "intern-02083",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.06901738507396418,
+   "decision": "ham",
+   "tokens": 550
+  },
+  {
+   "id": "intern-02085",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.24612702791163354,
+   "decision": "ham",
+   "tokens": 681
+  },
+  {
+   "id": "intern-02086",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.18501214866033486,
+   "decision": "ham",
+   "tokens": 581
+  },
+  {
+   "id": "intern-02092",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.05646317370557896,
+   "decision": "ham",
+   "tokens": 854
+  },
+  {
+   "id": "intern-02093",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.187528947999196,
+   "decision": "ham",
+   "tokens": 614
+  },
+  {
+   "id": "intern-02096",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.02640250889285089,
+   "decision": "ham",
+   "tokens": 379
+  },
+  {
+   "id": "intern-02102",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.1714393855277634,
+   "decision": "ham",
+   "tokens": 274
+  },
+  {
+   "id": "intern-02103",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.05584961766511174,
+   "decision": "ham",
+   "tokens": 720
+  },
+  {
+   "id": "intern-02106",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0825102658046738,
+   "decision": "ham",
+   "tokens": 474
+  },
+  {
+   "id": "intern-02111",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.45975448328574675,
+   "decision": "suspicious",
+   "tokens": 714
+  },
+  {
+   "id": "intern-02114",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.00414744224393746,
+   "decision": "ham",
+   "tokens": 663
+  },
+  {
+   "id": "intern-02120",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9145289344151132,
+   "decision": "spam",
+   "tokens": 66
+  },
+  {
+   "id": "intern-02123",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.17767777795269626,
+   "decision": "ham",
+   "tokens": 399
+  },
+  {
+   "id": "intern-02131",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.059752656150123,
+   "decision": "ham",
+   "tokens": 771
+  },
+  {
+   "id": "intern-02132",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.10231297255744241,
+   "decision": "ham",
+   "tokens": 604
+  },
+  {
+   "id": "intern-02133",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.14908939148432204,
+   "decision": "ham",
+   "tokens": 587
+  },
+  {
+   "id": "intern-02142",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.013249804627038857,
+   "decision": "ham",
+   "tokens": 1033
+  },
+  {
+   "id": "intern-02144",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.15084746642071936,
+   "decision": "ham",
+   "tokens": 95
+  },
+  {
+   "id": "intern-02148",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5693752474005594,
+   "decision": "suspicious",
+   "tokens": 62
+  },
+  {
+   "id": "intern-02152",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7982286507980526,
+   "decision": "suspicious",
+   "tokens": 315
+  },
+  {
+   "id": "intern-02153",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7476966411623072,
+   "decision": "suspicious",
+   "tokens": 129
+  },
+  {
+   "id": "intern-02156",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.08413051403650526,
+   "decision": "ham",
+   "tokens": 164
+  },
+  {
+   "id": "intern-02163",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0261542110483325,
+   "decision": "ham",
+   "tokens": 448
+  },
+  {
+   "id": "intern-02174",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.014472128694384235,
+   "decision": "ham",
+   "tokens": 165
+  },
+  {
+   "id": "intern-02176",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9287528132956495,
+   "decision": "spam",
+   "tokens": 154
+  },
+  {
+   "id": "intern-02177",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.07453673464539175,
+   "decision": "ham",
+   "tokens": 90
+  },
+  {
+   "id": "intern-02190",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9993463867425111,
+   "decision": "spam",
+   "tokens": 138
+  },
+  {
+   "id": "intern-02195",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8933991780344285,
+   "decision": "suspicious",
+   "tokens": 343
+  },
+  {
+   "id": "intern-02200",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.942714537582971,
+   "decision": "spam",
+   "tokens": 2539
+  },
+  {
+   "id": "intern-02202",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9588068179941741,
+   "decision": "spam",
+   "tokens": 196
+  },
+  {
+   "id": "intern-03051",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.4579172119399614,
+   "decision": "suspicious",
+   "tokens": 115
+  },
+  {
+   "id": "intern-03054",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9583842246478237,
+   "decision": "spam",
+   "tokens": 36
+  },
+  {
+   "id": "intern-03055",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7023594285271215,
+   "decision": "suspicious",
+   "tokens": 78
+  },
+  {
+   "id": "intern-03058",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8719993945763235,
+   "decision": "suspicious",
+   "tokens": 51
+  },
+  {
+   "id": "intern-03069",
+   "label": 1,
+   "category": "intern_phishing",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.8447897998382813,
+   "decision": "suspicious",
+   "tokens": 98
+  },
+  {
+   "id": "intern-03072",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9576483261226258,
+   "decision": "spam",
+   "tokens": 322
+  },
+  {
+   "id": "intern-03073",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9688956053777101,
+   "decision": "spam",
+   "tokens": 57
+  },
+  {
+   "id": "intern-03074",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.40085925344461537,
+   "decision": "suspicious",
+   "tokens": 72
+  },
+  {
+   "id": "intern-03075",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.3656705412926184,
+   "decision": "suspicious",
+   "tokens": 65
+  },
+  {
+   "id": "intern-03093",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.19892655187085517,
+   "decision": "ham",
+   "tokens": 123
+  },
+  {
+   "id": "intern-03094",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.30111710367153416,
+   "decision": "ham",
+   "tokens": 60
+  },
+  {
+   "id": "intern-03095",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0009744644345938766,
+   "decision": "ham",
+   "tokens": 104
+  },
+  {
+   "id": "intern-03098",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9595121737384549,
+   "decision": "spam",
+   "tokens": 230
+  },
+  {
+   "id": "intern-03101",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9648349045900989,
+   "decision": "spam",
+   "tokens": 259
+  },
+  {
+   "id": "intern-03103",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.41808477507387304,
+   "decision": "suspicious",
+   "tokens": 46
+  },
+  {
+   "id": "intern-03104",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.002103922250528898,
+   "decision": "ham",
+   "tokens": 327
+  },
+  {
+   "id": "intern-03106",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.03416610303346326,
+   "decision": "ham",
+   "tokens": 41
+  },
+  {
+   "id": "intern-03108",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.006164475351187473,
+   "decision": "ham",
+   "tokens": 301
+  },
+  {
+   "id": "intern-03112",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.09463432801537602,
+   "decision": "ham",
+   "tokens": 104
+  },
+  {
+   "id": "intern-03235",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.050493400499401916,
+   "decision": "ham",
+   "tokens": 211
+  },
+  {
+   "id": "intern-03247",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.001241903003015501,
+   "decision": "ham",
+   "tokens": 200
+  },
+  {
+   "id": "intern-03250",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.13035880740974273,
+   "decision": "ham",
+   "tokens": 208
+  },
+  {
+   "id": "intern-03251",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0016894838294416314,
+   "decision": "ham",
+   "tokens": 155
+  },
+  {
+   "id": "intern-03255",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9404450997379606,
+   "decision": "spam",
+   "tokens": 138
+  },
+  {
+   "id": "intern-03256",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.605657857413863,
+   "decision": "suspicious",
+   "tokens": 79
+  },
+  {
+   "id": "intern-03260",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.10079488119844873,
+   "decision": "ham",
+   "tokens": 147
+  },
+  {
+   "id": "intern-03264",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9958849628729918,
+   "decision": "spam",
+   "tokens": 112
+  },
+  {
+   "id": "intern-03267",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.5821998860230635,
+   "decision": "suspicious",
+   "tokens": 183
+  },
+  {
+   "id": "intern-03268",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.7318132393802019,
+   "decision": "suspicious",
+   "tokens": 114
+  },
+  {
+   "id": "intern-03274",
+   "label": 0,
+   "category": "intern_valid",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9562825431141174,
+   "decision": "spam",
+   "tokens": 101
+  },
+  {
+   "id": "intern-03278",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.9638980126261217,
+   "decision": "spam",
+   "tokens": 124
+  },
+  {
+   "id": "intern-03282",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.2756366470940529,
+   "decision": "ham",
+   "tokens": 121
+  },
+  {
+   "id": "intern-03283",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.0010736490841961107,
+   "decision": "ham",
+   "tokens": 85
+  },
+  {
+   "id": "intern-03286",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.17127687270619718,
+   "decision": "ham",
+   "tokens": 91
+  },
+  {
+   "id": "intern-03294",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.03067791346985306,
+   "decision": "ham",
+   "tokens": 60
+  },
+  {
+   "id": "intern-03295",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.3371047217117001,
+   "decision": "ham",
+   "tokens": 67
+  },
+  {
+   "id": "intern-03300",
+   "label": 1,
+   "category": "intern_spam",
+   "origin": "real",
+   "split": "dev",
+   "score": 0.012588732309524574,
+   "decision": "ham",
+   "tokens": 55
+  }
+ ]
+}

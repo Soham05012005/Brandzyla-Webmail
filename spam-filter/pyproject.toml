@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spamfilter"
+version = "1.0.0"
+description = "Spam detection and filtering service for the mail app"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scikit-learn>=1.5",
+    "joblib>=1.4",
+    "beautifulsoup4>=4.12",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "prometheus-client>=0.20",
+]
+
+[project.optional-dependencies]
+train = ["pandas>=2.2"]
+dev = ["pandas>=2.2", "pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+spamfilter-train = "spamfilter.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
