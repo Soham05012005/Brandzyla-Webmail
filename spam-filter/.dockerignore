@@ -1,0 +1,15 @@
+.venv/
+.git/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.cache/
+tests/
+docs/
+reports/
+feedback/
+*.csv
+*.ipynb
+Dockerfile
+.dockerignore
