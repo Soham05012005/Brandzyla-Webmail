@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.cache/
+reports/*.tmp
+# NOTE: models/ is intentionally NOT ignored: the trained artifact (< 1 MB, no pickle) is committed.
+build/

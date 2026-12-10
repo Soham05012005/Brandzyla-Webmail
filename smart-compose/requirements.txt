@@ -1,0 +1,23 @@
+# Runtime dependencies pinned to the versions the service was developed/tested with.
+# Dev/test extras (pytest, httpx) are not included.
+numpy==2.5.5
+fastapi==0.166.0
+starlette==1.10.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+annotated-types==0.8.0
+annotated-doc==0.0.7
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+anyio==4.16.0
+idna==3.21
+uvicorn[standard]==0.56.0
+click==8.5.1
+h11==0.16.0
+httptools==0.9.0
+python-dotenv==1.2.4
+PyYAML==6.0.4
+watchfiles==1.3.0
+websockets==17.4
+prometheus_client==0.26.0
+colorama==0.4.6 ; sys_platform == "win32"

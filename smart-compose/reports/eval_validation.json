@@ -1,0 +1,219 @@
+{
+  "model_version": "compose-20261210-1edbada",
+  "split": "validation",
+  "positions": 11011,
+  "sources": [
+    "CEAS_08.csv",
+    "Enron.csv",
+    "Ling.csv",
+    "SpamAssasin.csv"
+  ],
+  "tuning": {
+    "min_precision": 0.6,
+    "next": {
+      "candidates": 2727,
+      "selected": {
+        "tau_first": 0.25,
+        "tau_cont": 0.7,
+        "shown": 197,
+        "precision": 0.6294,
+        "chars_saved": 1694
+      },
+      "top": [
+        {
+          "tau_first": 0.25,
+          "tau_cont": 0.6,
+          "shown": 201,
+          "precision": 0.6169,
+          "chars_saved": 1694
+        },
+        {
+          "tau_first": 0.25,
+          "tau_cont": 0.65,
+          "shown": 198,
+          "precision": 0.6263,
+          "chars_saved": 1694
+        },
+        {
+          "tau_first": 0.25,
+          "tau_cont": 0.7,
+          "shown": 197,
+          "precision": 0.6294,
+          "chars_saved": 1694
+        },
+        {
+          "tau_first": 0.4,
+          "tau_cont": 0.3,
+          "shown": 180,
+          "precision": 0.6111,
+          "chars_saved": 1677
+        },
+        {
+          "tau_first": 0.3,
+          "tau_cont": 0.35,
+          "shown": 193,
+          "precision": 0.6062,
+          "chars_saved": 1659
+        }
+      ]
+    },
+    "complete": {
+      "candidates": 2647,
+      "selected": {
+        "tau_first": 0.25,
+        "tau_cont": 0.25,
+        "shown": 2382,
+        "precision": 0.6041,
+        "chars_saved": 4613
+      },
+      "top": [
+        {
+          "tau_first": 0.25,
+          "tau_cont": 0.25,
+          "shown": 2382,
+          "precision": 0.6041,
+          "chars_saved": 4613
+        },
+        {
+          "tau_first": 0.25,
+          "tau_cont": 0.3,
+          "shown": 2382,
+          "precision": 0.6146,
+          "chars_saved": 4596
+        },
+        {
+          "tau_first": 0.2,
+          "tau_cont": 0.35,
+          "shown": 2482,
+          "precision": 0.6056,
+          "chars_saved": 4591
+        },
+        {
+          "tau_first": 0.2,
+          "tau_cont": 0.4,
+          "shown": 2482,
+          "precision": 0.608,
+          "chars_saved": 4583
+        },
+        {
+          "tau_first": 0.2,
+          "tau_cont": 0.45,
+          "shown": 2482,
+          "precision": 0.6104,
+          "chars_saved": 4550
+        }
+      ]
+    },
+    "exact": {
+      "candidates": 2470,
+      "selected": {
+        "tau_first": 0.2,
+        "tau_cont": 0.65,
+        "shown": 222,
+        "precision": 0.6577,
+        "chars_saved": 1927
+      },
+      "top": [
+        {
+          "tau_first": 0.2,
+          "tau_cont": 0.6,
+          "shown": 223,
+          "precision": 0.6547,
+          "chars_saved": 1927
+        },
+        {
+          "tau_first": 0.2,
+          "tau_cont": 0.65,
+          "shown": 222,
+          "precision": 0.6577,
+          "chars_saved": 1927
+        },
+        {
+          "tau_first": 0.2,
+          "tau_cont": 0.7,
+          "shown": 222,
+          "precision": 0.6577,
+          "chars_saved": 1916
+        },
+        {
+          "tau_first": 0.2,
+          "tau_cont": 0.55,
+          "shown": 228,
+          "precision": 0.6228,
+          "chars_saved": 1908
+        },
+        {
+          "tau_first": 0.2,
+          "tau_cont": 0.45,
+          "shown": 235,
+          "precision": 0.6,
+          "chars_saved": 1901
+        }
+      ]
+    }
+  },
+  "thresholds": {
+    "next": {
+      "first": 0.25,
+      "cont": 0.7
+    },
+    "complete": {
+      "first": 0.25,
+      "cont": 0.25
+    },
+    "exact": {
+      "first": 0.2,
+      "cont": 0.65
+    }
+  },
+  "metrics": {
+    "overall": {
+      "positions": 11011,
+      "shown": 2801,
+      "trigger_rate": 0.2544,
+      "precision": 0.6101,
+      "first_word_accuracy": 0.6708,
+      "avg_chars_saved_per_shown": 2.94,
+      "avg_chars_saved_per_position": 0.748
+    },
+    "boundary": {
+      "positions": 3672,
+      "shown": 197,
+      "trigger_rate": 0.0536,
+      "precision": 0.6294,
+      "first_word_accuracy": 0.6345,
+      "avg_chars_saved_per_shown": 8.6,
+      "avg_chars_saved_per_position": 0.461
+    },
+    "midword": {
+      "positions": 3667,
+      "shown": 2252,
+      "trigger_rate": 0.6141,
+      "precision": 0.639,
+      "first_word_accuracy": 0.6821,
+      "avg_chars_saved_per_shown": 2.05,
+      "avg_chars_saved_per_position": 1.258
+    },
+    "endword": {
+      "positions": 3672,
+      "shown": 352,
+      "trigger_rate": 0.0959,
+      "precision": 0.4148,
+      "first_word_accuracy": 0.6193,
+      "avg_chars_saved_per_shown": 5.47,
+      "avg_chars_saved_per_position": 0.525
+    }
+  },
+  "leakage_check": {
+    "suggestions_checked": 2801,
+    "violations_before_final_filter": 0,
+    "violations_independent_check": 0,
+    "violating_examples": []
+  },
+  "latency_ms": {
+    "n": 3000,
+    "p50": 0.105,
+    "p99": 0.32,
+    "max": 0.507
+  }
+}

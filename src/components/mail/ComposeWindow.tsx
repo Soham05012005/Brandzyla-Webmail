@@ -1,10 +1,14 @@
 import { useEffect, useEffectEvent, useImperativeHandle, useRef, useState, type ClipboardEvent, type Ref } from "react";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { editorHtml, editorText } from "@/features/compose-assist/ghost";
+import { useSmartCompose } from "@/features/compose-assist/useSmartCompose";
 import { RecipientInput } from "@/features/contacts/RecipientInput";
 import type { Contact } from "@/features/contacts/storage";
 import { meaningful, newMailId, normalizeRecipientFields, sanitizeMailHtml, validRecipients } from "@/features/mail/drafts";
 import { loadAttachment, saveAttachment, type StoredAttachment } from "@/features/mail/storage/attachment-storage";
 import type { ComposeContent, ComposeSeed } from "@/features/mail/types";
+import { preferencesRecord } from "@/features/preferences/model";
+import { useLocalRecord } from "@/features/preferences/useLocalRecord";
 import { useOnline } from "@/features/pwa/PwaRuntime";
 import { AttachmentList } from "./AttachmentList";
 
@@ -43,6 +47,7 @@ export function ComposeWindow({
   onSaveCopy: (content: ComposeContent) => void;
 }) {
   const online = useOnline();
+  const { value: { smartCompose } } = useLocalRecord(preferencesRecord(from));
   const [cc, setCc] = useState(Boolean(seed.cc));
   const [bcc, setBcc] = useState(Boolean(seed.bcc));
   const files = useRef(seed.files ?? []);
@@ -102,12 +107,12 @@ export function ComposeWindow({
   }
 
   function content(): ComposeContent {
-    if (editor.current?.getClientRects().length) visibleBody.current = editor.current.innerText;
+    if (editor.current?.getClientRects().length) visibleBody.current = editorText(editor.current);
     return {
       ...addresses(),
       subject: subjectField.current?.value ?? "",
       body: visibleBody.current,
-      html: sanitizeMailHtml(editor.current?.innerHTML ?? ""),
+      html: sanitizeMailHtml(editor.current ? editorHtml(editor.current) : ""),
       files: files.current,
     };
   }
@@ -130,6 +135,11 @@ export function ComposeWindow({
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(flush, 400);
   }
+
+  // Ghost text is never in the draft: content() reads the editor through editorText/editorHtml.
+  const smart = useSmartCompose({
+    editor, enabled: smartCompose && !minimized, getSubject: () => subjectField.current?.value ?? "", onInsert: scheduleSave,
+  });
 
   function commitRecipients(changed = false) {
     const normalized = addresses();
@@ -330,6 +340,7 @@ export function ComposeWindow({
 
   function format(command: string) {
     const range = selection.current;
+    smart.dismiss();
     editor.current?.focus();
     if (range && editor.current?.contains(range.commonAncestorContainer)) {
       const currentSelection = window.getSelection();
@@ -387,6 +398,7 @@ export function ComposeWindow({
       onFocusCapture={(event) => { lastFocused.current = event.target; }}
       onCancel={(event) => {
         event.preventDefault();
+        if (smart.escapeHandled()) return;
         if (confirmDiscard) keepDraft();
         else close();
       }}
@@ -502,7 +514,8 @@ export function ComposeWindow({
           <input ref={subjectField} id="compose-subject" type="text" defaultValue={seed.subject} />
         </div>
         <div className="compose-editor" ref={editor} role="textbox" aria-label="Message"
-          aria-multiline="true" contentEditable suppressContentEditableWarning data-placeholder="Write your message…"
+          aria-multiline="true" aria-describedby={smart.suggesting ? "compose-suggestion-hint" : undefined}
+          contentEditable suppressContentEditableWarning data-placeholder="Write your message…"
           onBlur={() => {
             const currentSelection = window.getSelection();
             if (currentSelection?.rangeCount && editor.current?.contains(currentSelection.anchorNode)) {
@@ -511,6 +524,7 @@ export function ComposeWindow({
           }}
           onPaste={pastePlainText}
           onDrop={(event) => event.preventDefault()} />
+        <p id="compose-suggestion-hint" hidden>Suggestions appear as you type. Press Tab to accept.</p>
         <div className="format-toolbar" role="group" aria-label="Message formatting">
           {formatting.map(({ icon, label, command }) => (
             <button key={command} type="button" className="icon-button" aria-label={label} title={label}

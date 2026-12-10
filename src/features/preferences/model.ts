@@ -26,12 +26,13 @@ type Preferences = {
   initials: string;
   dateFormat: "short" | "numeric";
   timeFormat: "12" | "24";
+  smartCompose: boolean;
 };
 
 export const defaultPreferences: Preferences = {
   density: "comfortable", filter: "all", preview: true, reading: "split",
   newMail: true, reminders: false, sound: false, desktop: false,
-  signatureEnabled: false, signature: "", displayName: "", initials: "", dateFormat: "short", timeFormat: "12",
+  signatureEnabled: false, signature: "", displayName: "", initials: "", dateFormat: "short", timeFormat: "12", smartCompose: true,
 };
 export const accountPreferenceKey = (email: string) => "brandzyla.preferences." + email.toLowerCase();
 
@@ -53,6 +54,7 @@ function validatePreferences(input: unknown): Preferences | null {
     initials: typeof input.initials === "string" ? input.initials.trim().slice(0, 3) : "",
     dateFormat: input.dateFormat === "numeric" ? "numeric" : "short",
     timeFormat: input.timeFormat === "24" ? "24" : "12",
+    smartCompose: typeof input.smartCompose === "boolean" ? input.smartCompose : defaultPreferences.smartCompose,
   };
 }
 
