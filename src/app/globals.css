@@ -680,6 +680,9 @@ select option { background: var(--elevated); color: var(--ink); }
 .compose-editor:focus-visible { outline-offset: -2px; }
 .compose-editor:empty::before { content: attr(data-placeholder); color: var(--muted); pointer-events: none; }
 .compose-editor ul { padding-left: 22px; list-style-type: disc; }
+.compose-ghost { color: var(--muted); opacity: 0.8; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.compose-ghost::after { content: attr(data-suggestion); }
+@media (forced-colors: active) { .compose-ghost { color: GrayText; opacity: 1; } }
 .format-toolbar { display: flex; width: fit-content; flex: 0 0 auto; gap: 3px; margin: 4px 0 7px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised-header); }
 .format-toolbar .icon-button { width: 29px; height: 28px; }
 .compose-footer { display: flex; min-height: 60px; flex: 0 0 auto; align-items: center; gap: 9px; padding: 8px 0; border-top: 1px solid var(--line); }

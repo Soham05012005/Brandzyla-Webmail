@@ -125,6 +125,10 @@ function Settings({ email, preferences }: {
             save((current) => ({ ...current, timeFormat }));
           }}><option value="12">12-hour</option><option value="24">24-hour</option></select></label>
         </div>
+        <label className="workspace-check"><input type="checkbox" checked={value.smartCompose} onChange={(event) => {
+          const smartCompose = event.target.checked;
+          save((current) => ({ ...current, smartCompose }));
+        }} /> Smart Compose: suggest how a sentence continues while you write</label>
         <p className="workspace-muted">Interface language: English.</p>
       </WorkspaceCard></div>
     </div>

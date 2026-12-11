@@ -1,0 +1,223 @@
+{
+  "model_version": "compose-20261211-beam5a",
+  "created_at": "2026-12-10T16:04:21+00:00",
+  "min_docs": 25,
+  "max_order": 5,
+  "thresholds": {
+    "next": {
+      "first": 0.3,
+      "cont": 0.5,
+      "cum": 0.0
+    },
+    "complete": {
+      "first": 0.05,
+      "cont": 0.3,
+      "cum": 0.2
+    },
+    "complete_long": {
+      "first": 0.05,
+      "cont": 0.3,
+      "cum": 0.2
+    },
+    "extend": {
+      "first": 1.01,
+      "cont": 1.0,
+      "cum": 0.0
+    },
+    "exact": {
+      "first": 0.4,
+      "cont": 0.1,
+      "cum": 0.3
+    }
+  },
+  "params": {
+    "scoring": "interp",
+    "beta": 1.0,
+    "delta": 2.0,
+    "beam": 5,
+    "beam_horizon": 3,
+    "beam_lock_first": 0,
+    "cum_mode": "prod"
+  },
+  "relaxed": {
+    "min_docs": 10,
+    "top_words": 3000
+  },
+  "synthetic": {
+    "min_docs": 3,
+    "min_slices": 2,
+    "weight": 10.0,
+    "split_seed": 42,
+    "train_emails": 800,
+    "split_sizes": {
+      "train": 800,
+      "validation": 96,
+      "test": 104
+    }
+  },
+  "training": {
+    "sources": [
+      "CEAS_08.csv",
+      "Enron.csv",
+      "Ling.csv",
+      "SpamAssasin.csv",
+      "phishing_email.csv"
+    ],
+    "train_ham_docs": 46578,
+    "sources_docs": {
+      "Enron.csv": 10146,
+      "SpamAssasin.csv": 1459,
+      "CEAS_08.csv": 7482,
+      "Ling.csv": 313,
+      "phishing_email.csv": 27178
+    },
+    "tokens": 9191567,
+    "vocab_words": 6363,
+    "vocab_dropped": {
+      "single_source": 6454,
+      "name_list": 469,
+      "capitalised_name": 1065,
+      "single_letter": 24,
+      "blocklist": 27,
+      "header_signature_name": 4
+    },
+    "ngrams_kept": {
+      "1": 6371,
+      "2": 48705,
+      "3": 18750,
+      "4": 6917,
+      "5": 3346
+    }
+  },
+  "sha256": {
+    "vocab.json": "2bc52c9326c949280de098e9e9034b209e84c528bedd10be6fe5c4445caba87d",
+    "ngrams.npz": "181242926bc4fbe288f6ee86e6f06ac3412f332683ff91d1e01b6c736ef84fd8"
+  },
+  "metrics": {
+    "validation": {
+      "positions": 11023,
+      "shown": 2646,
+      "trigger_rate": 0.24,
+      "precision": 0.6224,
+      "first_word_accuracy": 0.6852,
+      "avg_chars_saved_per_shown": 3.03,
+      "avg_chars_saved_per_position": 0.727,
+      "by_kind": {
+        "boundary": {
+          "positions": 3676,
+          "shown": 288,
+          "trigger_rate": 0.0783,
+          "precision": 0.5868,
+          "first_word_accuracy": 0.6632,
+          "avg_chars_saved_per_shown": 7.36,
+          "avg_chars_saved_per_position": 0.577
+        },
+        "midword": {
+          "positions": 3671,
+          "shown": 2092,
+          "trigger_rate": 0.5699,
+          "precision": 0.6338,
+          "first_word_accuracy": 0.6692,
+          "avg_chars_saved_per_shown": 1.97,
+          "avg_chars_saved_per_position": 1.12
+        },
+        "endword": {
+          "positions": 3676,
+          "shown": 266,
+          "trigger_rate": 0.0724,
+          "precision": 0.5714,
+          "first_word_accuracy": 0.8346,
+          "avg_chars_saved_per_shown": 6.69,
+          "avg_chars_saved_per_position": 0.484
+        }
+      }
+    },
+    "validation_synthetic": {
+      "positions": 591,
+      "shown": 186,
+      "trigger_rate": 0.3147,
+      "precision": 0.7258,
+      "first_word_accuracy": 0.7957,
+      "avg_chars_saved_per_shown": 3.19,
+      "avg_chars_saved_per_position": 1.005
+    },
+    "modern_validation": {
+      "positions": 1020,
+      "shown": 191,
+      "trigger_rate": 0.1873,
+      "precision": 0.4555,
+      "first_word_accuracy": 0.4921,
+      "avg_chars_saved_per_shown": 0.94,
+      "avg_chars_saved_per_position": 0.176
+    },
+    "latency_ms": {
+      "n": 3000,
+      "p50": 2.758,
+      "p99": 5.897,
+      "max": 6.743
+    },
+    "leakage_check": {
+      "suggestions_checked": 2825,
+      "violations_before_final_filter": 0,
+      "violations_independent_check": 0,
+      "violating_examples": []
+    },
+    "test": {
+      "positions": 11105,
+      "shown": 2640,
+      "trigger_rate": 0.2377,
+      "precision": 0.6277,
+      "first_word_accuracy": 0.686,
+      "avg_chars_saved_per_shown": 3.29,
+      "avg_chars_saved_per_position": 0.781,
+      "by_kind": {
+        "boundary": {
+          "positions": 3702,
+          "shown": 270,
+          "trigger_rate": 0.0729,
+          "precision": 0.5889,
+          "first_word_accuracy": 0.6519,
+          "avg_chars_saved_per_shown": 8.4,
+          "avg_chars_saved_per_position": 0.613
+        },
+        "midword": {
+          "positions": 3701,
+          "shown": 2111,
+          "trigger_rate": 0.5704,
+          "precision": 0.639,
+          "first_word_accuracy": 0.6736,
+          "avg_chars_saved_per_shown": 1.98,
+          "avg_chars_saved_per_position": 1.127
+        },
+        "endword": {
+          "positions": 3702,
+          "shown": 259,
+          "trigger_rate": 0.07,
+          "precision": 0.5753,
+          "first_word_accuracy": 0.8224,
+          "avg_chars_saved_per_shown": 8.64,
+          "avg_chars_saved_per_position": 0.605
+        }
+      }
+    },
+    "test_synthetic": {
+      "positions": 585,
+      "shown": 185,
+      "trigger_rate": 0.3162,
+      "precision": 0.6541,
+      "first_word_accuracy": 0.7405,
+      "avg_chars_saved_per_shown": 2.79,
+      "avg_chars_saved_per_position": 0.882
+    },
+    "modern_test": {
+      "positions": 1020,
+      "shown": 191,
+      "trigger_rate": 0.1873,
+      "precision": 0.4555,
+      "first_word_accuracy": 0.4921,
+      "avg_chars_saved_per_shown": 0.94,
+      "avg_chars_saved_per_position": 0.176
+    }
+  },
+  "derived_from": "compose-20261210-9127a50 (same n-gram tables, beam-search scoring)"
+}
