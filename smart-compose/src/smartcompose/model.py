@@ -9,6 +9,7 @@ from __future__ import annotations
 import bisect
 import hashlib
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -95,6 +96,7 @@ class Step:
 class Trace:
     steps: list[Step] = field(default_factory=list)
     kind: str = "next"   # "next" (after a space), "complete" (finishing a typed partial word), "exact" (typed word is whole)
+    cum_mode: str = "prod"  # "prod": cumulative = product of step confidences; "geo": geometric mean per word (length-aware)
 
     def apply(self, tau_first: float, tau_cont: float, max_words: int = 6,
               tau_cum: float = 0.0) -> tuple[str, float] | None:
@@ -104,9 +106,11 @@ class Trace:
         kept: list[Step] = []
         words = 0
         prod = 1.0
+        geo = self.cum_mode == "geo"
         for i, s in enumerate(self.steps):
             prod *= s.conf
-            if i > 0 and (s.conf < tau_cont or prod < tau_cum):
+            score = prod ** (1.0 / (i + 1)) if geo else prod
+            if i > 0 and (s.conf < tau_cont or score < tau_cum):
                 break
             if s.is_word and not s.completes_partial:
                 if words >= max_words:
@@ -150,6 +154,10 @@ class ComposeModel:
         params = metadata.get("params", {})
         self.scoring: str = params.get("scoring", "greedy")
         self.beta: float = float(params.get("beta", 1.0))
+        self.cum_mode: str = params.get("cum_mode", "prod")
+        self.beam: int = int(params.get("beam", 1))
+        self.beam_lock_first: int = int(params.get("beam_lock_first", 0))  # 1: first word is the greedy best
+        self.beam_horizon: int = int(params.get("beam_horizon", 0))  # 0: whole path; k: first k steps pick the path
         self.delta, self.min_ctx, self.min_ctx_partial = delta, min_ctx, min_ctx_partial
         blocked, names = tp.blocklist(), tp.name_list()
         n = len(vocab)
@@ -359,6 +367,68 @@ class ComposeModel:
         tok = max(P, key=P.get)
         return tok, P[tok]
 
+    def _topk_next(self, ctx: list[int], k: int):
+        """The k most probable next tokens as [(token, prob)] (interpolated scoring)."""
+        orders = self._orders(ctx)
+        cands: set[int] = set()
+        for nx, _, _, _ in orders:
+            cands.update(nx[:12])
+        if not orders:
+            cands.update(self.tables[0].nxt[:12].tolist())
+        cands = {c for c in cands if c >= 2 and not self.bad_list[c]
+                 and (c == tp.EOL or c < tp.N_SPECIAL or self.is_word_list[c])}
+        if not cands:
+            return []
+        P = self._probs(orders, cands)
+        return sorted(P.items(), key=lambda kv: -kv[1])[:k]
+
+    def _beam_steps(self, ctx, steps, conf_first, first_leading_space, ends_space, just_ended, sentence_start,
+                    max_words):
+        """Beam search over whole phrases; returns the steps of the best path (best geometric-mean confidence)."""
+        B = self.beam
+        live = [(0.0, ctx, [], sentence_start)]
+        done = []
+        for _ in range(max_words + 1):
+            nxt = []
+            for lj, c, st, ss in live:
+                first = not steps and not st
+                for tok, p in self._topk_next(c, 1 if (first and self.beam_lock_first) else B):
+                    if tok == tp.EOL:
+                        if st:
+                            done.append((lj, c, st, ss))
+                        continue
+                    conf = p * conf_first if first else p
+                    w = self.vocab[tok]
+                    if tok >= tp.N_SPECIAL:
+                        sp = " " if (not first or first_leading_space) else ""
+                        stp = Step(sp + tp.case_word(w, ss and first), conf, True)
+                        nxt.append((lj + math.log(max(conf, 1e-9)), (c + [tok])[-(MAX_ORDER - 1):], st + [stp], False))
+                    else:
+                        if first and ends_space and not just_ended:
+                            continue
+                        stp = Step(w, conf, False, ends_sentence=w in tp.SENT_END)
+                        item = (lj + math.log(max(conf, 1e-9)), (c + [tok])[-(MAX_ORDER - 1):], st + [stp], False)
+                        if w in tp.SENT_END:
+                            done.append(item)
+                        else:
+                            nxt.append(item)
+            nxt.sort(key=lambda x: -x[0])
+            live = nxt[:B]
+            if not live:
+                break
+        cand = done + live
+        if not cand:
+            return []
+        H = self.beam_horizon
+
+        def score(x):
+            n = len(x[2])
+            if H:
+                h = min(n, H)
+                return (sum(math.log(max(t.conf, 1e-9)) for t in x[2][:h]) / h, n)
+            return (x[0] / n, n)
+        return max(cand, key=score)[2]
+
     def _best_partial_i(self, ctx: list[int], partial: str):
         lo_w, hi_w = self._prefix_range(partial)
         if hi_w <= lo_w:
@@ -434,7 +504,7 @@ class ComposeModel:
 
     def trace(self, prefix: str, max_words: int = 6) -> Trace:
         """Greedy continuation of ``prefix`` with per-step confidences (no thresholds applied)."""
-        out = Trace()
+        out = Trace(cum_mode=self.cum_mode)
         parsed = self.parse_prefix(prefix)
         if parsed is None:
             return out
@@ -469,6 +539,10 @@ class ComposeModel:
             ctx = [tp.BOS]
         sentence_start = len(ctx) == 1 and ctx[0] == tp.BOS and partial is None
         n_words = 0
+        if self.beam > 1 and self.scoring == "interp":
+            out.steps.extend(self._beam_steps(ctx, out.steps, conf_first, first_leading_space, ends_space, just_ended,
+                                              sentence_start, max_words))
+            return out
         while n_words < max_words + 1:  # +1 so thresholds can still trim a trailing dangling word
             nb = self._best_next(ctx)
             if nb is None:

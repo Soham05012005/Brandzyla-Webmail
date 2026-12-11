@@ -94,3 +94,18 @@ Limits are unchanged and larger than v1's (2x the n-grams, still 0.6 MB); modern
 **Experiments (4 builds; validation = old validation + synthetic validation, tuned jointly, >= 60% precision overall and per position type).** Weight w = 1, 10, 20 (equivalent to a 1x to 20x larger synthetic corpus) all gave modern-set chars/position of 0.175 to 0.186 and precision 0.46, versus 0.173 / 0.44 for v2. Synthetic-validation chars/position: v2 0.27, w=1 0.33, w=10 0.38, w=20 0.38. w = 10 was chosen. Scoring stays interpolated (v2).
 
 **Result (test, run once).** See `reports/EVALUATION.md`. v3 helps on synthetic text and matches v2 on the old test, but does NOT beat v1 on the modern set (0.175 vs 0.223 chars/position; precision 45.7% vs 49.0%), so `models/LATEST` stays at v1. The synthetic phrases cover openings and sign-offs of the writers' own style, but the 250-email modern set uses different wording, and 800 training e-mails (about 70k words) are too few n-gram contexts to move it. Likely next steps are more synthetic data (up to 3,000 e-mails) with more variety, not weighting.
+
+## Phase 4: scoring experiments (v5 `compose-20261211-beam5a`, not adopted)
+
+Same n-gram tables as v4 (`compose-20261210-9127a50`), only the path scoring changes (`params.beam`, `beam_horizon`, `beam_lock_first`, `cum_mode`). Five validation experiments (old validation + synthetic validation, thresholds re-tuned each time, precision >= 60% overall and per position type), chars saved per position on old / synthetic validation:
+
+| experiment | old val | synthetic val |
+|---|---|---|
+| v4 greedy, product score | 0.771 | 1.015 |
+| 1. geometric-mean cumulative score (length-aware) | 0.767 | 1.008 |
+| 2. beam 4, best geometric mean over the whole path | 0.705 | 1.002 |
+| 3. beam 5, path chosen on the first 3 steps, geo score | 0.723 | 0.983 |
+| 4. same, product score | 0.726 | 1.005 |
+| 5. same, first word locked to the greedy best | 0.717 | 1.019 |
+
+The "longest confident prefix" idea was already how `Trace.apply` worked (it stops at the first failing step); the lost phrases come from (a) joint probabilities of stock phrases really being low (0.54 x 0.37 x 0.79 ...) and (b) the dangling-word trim, which removes a prefix like " you" completely. A beam finds better whole phrases (untuned traces: "Please let me know if" gives " you have any questions or concerns", "Let me kn" gives "ow if you have any questions"), but under the 60% precision floor the tuned thresholds still cut them, so the validation gain on synthetic text (+0.03) is offset by the loss on old mail (-0.03). v5 uses beam 5, horizon 3, product score. Beam search costs about 3 ms p50 / 6 ms p99 (greedy about 0.3 / 0.8 ms), still far under 30 ms. LATEST stays on v4.

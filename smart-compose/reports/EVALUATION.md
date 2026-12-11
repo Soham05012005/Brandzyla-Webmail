@@ -137,3 +137,19 @@ Models: v1 `compose-20261210-1edbada` (stored thresholds), v2 `compose-20261210-
 Synthetic validation (v3, tuned on it): trigger 25.1%, precision 65.8%, 0.386 chars per position.
 
 Decision: v3 improves precision on the old test and on synthetic text, but on the modern set it is below v1 on both chars per position and precision, so LATEST stays on v1. Checks for v3: leakage 0 violations (2,725 suggestions checked, independent checker), latency p50 0.33 ms / p99 0.8 ms, artifact 0.7 MB, training peak RSS 291 MB. Modern-set precision stays below 60% for every model; the thresholds are tuned on old and synthetic mail, not on the modern set.
+
+## Phase 4: scoring (v1 vs v4 vs v5)
+
+v5 `compose-20261211-beam5a` = v4 tables with beam-5 scoring (thresholds re-tuned on old + synthetic validation). Test run once. "Human modern" = the 291 positions from the 90 personal/work/other emails of `spam-filter/eval/modern/ham.jsonl`.
+
+| set | model | trigger | precision | chars per position |
+|---|---|---|---|---|
+| human modern | v1 | 20.3% | 54.2% | 0.237 |
+| human modern | v4 | 14.8% | 60.5% | 0.196 |
+| human modern | v5 | 15.1% | 59.1% | 0.196 |
+| old test | v4 | 23.3% | 63.3% | 0.812 |
+| old test | v5 | 23.8% | 62.8% | 0.781 |
+| synthetic test | v4 | 31.1% | 65.4% | 0.846 |
+| synthetic test | v5 | 31.6% | 65.4% | 0.882 |
+
+Validation (old + synthetic tuned jointly): old 0.761 (v4) vs 0.727 (v5), synthetic 0.971 vs 1.005. v5 does not beat v4 on both, so LATEST stays on v4. v5: leakage 0 violations (2,832 suggestions), latency p50 2.8 ms, p99 5.9 ms.

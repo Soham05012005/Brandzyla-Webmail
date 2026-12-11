@@ -51,7 +51,10 @@ def _line_text(toks: list[tp.Tok]):
     return out, spans
 
 
-def modern_texts(path: Path) -> list[str]:
+HUMAN_CATEGORIES = ("personal", "work", "other")  # the rest of the modern set is automated mail nobody types
+
+
+def modern_texts(path: Path, categories=None) -> list[str]:
     """Bodies of the synthetic modern ham set, as 'subject newline body' with HTML reduced to text."""
     import html
     out = []
@@ -59,6 +62,8 @@ def modern_texts(path: Path) -> list[str]:
         if not line.strip():
             continue
         r = json.loads(line)
+        if categories and r.get("category") not in categories:
+            continue
         body = r.get("body", "")
         if r.get("body_format") == "html" or body.lstrip().startswith("<"):
             body = re.sub(r"(?is)<(script|style|head).*?</(script|style|head)>", " ", body)
@@ -166,6 +171,7 @@ TRACE_KINDS = ("next", "complete", "complete_long", "extend", "exact")
 G_FIRST = (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7)
 G_CONT = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8)
 G_CUM = (0.0, 0.05, 0.1, 0.2, 0.3)
+G_CUM_GEO = (0.0, 0.2, 0.3, 0.4, 0.5, 0.6)  # geometric mean per word: a different scale from the product
 
 
 def tune(cases, traces, min_precision=0.60, min_shown=30):
@@ -179,7 +185,7 @@ def tune(cases, traces, min_precision=0.60, min_shown=30):
         rows = []
         for tf in G_FIRST:
             for tc in G_CONT:
-                for tcum in G_CUM:
+                for tcum in (G_CUM_GEO if any(t.cum_mode == "geo" for t in traces[:50]) else G_CUM):
                     per = {k: [0, 0] for k in KINDS}
                     saved = 0
                     for i in idx:
@@ -348,6 +354,10 @@ def main(argv=None) -> int:
         report["modern"] = {"positions": len(mcases), "metrics": metrics(mcases, mtr, th),
                             "leakage_check": leakage_check(model, mcases, th)}
         print("modern:", json.dumps(report["modern"]["metrics"]["overall"]))
+        hc = cases_from_texts(modern_texts(mod_path, HUMAN_CATEGORIES), 10_000, 3, args.seed)
+        htr = [model.trace(c.prefix, 6) for c in hc]
+        report["modern_human"] = {"positions": len(hc), "metrics": metrics(hc, htr, th)}
+        print("modern_human:", json.dumps(report["modern_human"]["metrics"]["overall"]))
     if args.no_write:
         print(json.dumps(report["metrics"]["overall"]), {k: report["metrics"][k] for k in KINDS})
         print("trace-kind shown:", {k: sum(1 for t in traces if t.kind == k) for k in TRACE_KINDS})
